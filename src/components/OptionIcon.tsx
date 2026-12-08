@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
 import { styles } from '../styles';
+import { colors } from '../theme';
 
 export function OptionIcon({
   variant,
@@ -10,8 +11,8 @@ export function OptionIcon({
   tone: 'dark' | 'light';
 }) {
   const isDark = tone === 'dark';
-  const stroke = isDark ? '#FFFFFF' : '#6F5549';
-  const background = isDark ? 'rgba(255,255,255,0.06)' : '#F4E6D8';
+  const stroke = isDark ? colors.bg : colors.ink;
+  const background = isDark ? 'rgba(255,255,255,0.06)' : colors.butter;
 
   return (
     <View style={[styles.optionIconFrame, { backgroundColor: background, borderColor: stroke }]}>

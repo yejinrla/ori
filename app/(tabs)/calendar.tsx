@@ -2,16 +2,19 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { Icon } from '../../src/components/Icon';
+import { RecipePhoto } from '../../src/components/RecipePhoto';
 import { Screen } from '../../src/components/Screen';
-import { cookingLog, mealSlots, weekdayLabels, type DayMeals, type Recipe } from '../../src/data';
+import { mealSlots, toIsoDate, weekdayLabels, type DayMeals, type Recipe } from '../../src/data';
 import { useRecipes } from '../../src/store';
 import { styles } from '../../src/styles';
 
 export default function CalendarScreen() {
-  const { recipes } = useRecipes();
-  const [calendarYear, setCalendarYear] = useState(2026);
-  const [calendarMonth, setCalendarMonth] = useState(5); // 0-indexed: 5 = 6월
-  const [selectedDate, setSelectedDate] = useState<string | null>('2026-06-30');
+  const { recipes, cookingLog } = useRecipes();
+  const [today] = useState(() => new Date());
+  const [calendarYear, setCalendarYear] = useState(today.getFullYear());
+  const [calendarMonth, setCalendarMonth] = useState(today.getMonth()); // 0-indexed
+  const [selectedDate, setSelectedDate] = useState<string | null>(() => toIsoDate(today));
 
   const toIso = (year: number, month: number, day: number) =>
     `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -50,14 +53,26 @@ export default function CalendarScreen() {
     <Screen title="캘린더">
       <ScrollView contentContainerStyle={styles.calendarContent} showsVerticalScrollIndicator={false}>
         <View style={styles.calMonthBar}>
-          <Pressable hitSlop={8} onPress={() => goMonth(-1)} style={styles.calMonthNav}>
-            <Text style={styles.calMonthNavText}>‹</Text>
+          <Pressable
+            hitSlop={8}
+            onPress={() => goMonth(-1)}
+            style={styles.calMonthNav}
+            accessibilityRole="button"
+            accessibilityLabel="이전 달"
+          >
+            <Icon name="back" size={20} strokeWidth={2.2} />
           </Pressable>
           <Text style={styles.calMonthLabel}>
             {calendarYear}년 {calendarMonth + 1}월
           </Text>
-          <Pressable hitSlop={8} onPress={() => goMonth(1)} style={styles.calMonthNav}>
-            <Text style={styles.calMonthNavText}>›</Text>
+          <Pressable
+            hitSlop={8}
+            onPress={() => goMonth(1)}
+            style={[styles.calMonthNav, { transform: [{ scaleX: -1 }] }]}
+            accessibilityRole="button"
+            accessibilityLabel="다음 달"
+          >
+            <Icon name="back" size={20} strokeWidth={2.2} />
           </Pressable>
         </View>
 
@@ -128,7 +143,7 @@ export default function CalendarScreen() {
                 return (
                   <View key={meal.key} style={styles.calMealBlock}>
                     <Text style={styles.calMealLabel}>
-                      {meal.emoji} {meal.label}
+                      {meal.label}
                     </Text>
                     {list.length === 0 ? (
                       <Text style={styles.calMealEmpty}>기록 없음</Text>
@@ -139,7 +154,7 @@ export default function CalendarScreen() {
                           style={styles.calRecipeRow}
                           onPress={() => router.push(`/recipe/${recipe.id}`)}
                         >
-                          <Text style={styles.calRecipeEmoji}>{recipe.image}</Text>
+                          <RecipePhoto recipe={recipe} style={styles.calRecipeThumb} iconSize={22} />
                           <View style={styles.calRecipeText}>
                             <Text style={styles.calRecipeTitle}>{recipe.title}</Text>
                             <Text style={styles.calRecipeMeta}>

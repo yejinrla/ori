@@ -9,7 +9,6 @@ export default function TabsLayout() {
       screenOptions={{ headerShown: false }}
     >
       <Tabs.Screen name="index" />
-      <Tabs.Screen name="recipes" />
       <Tabs.Screen name="calendar" />
       <Tabs.Screen name="mypage" />
     </Tabs>

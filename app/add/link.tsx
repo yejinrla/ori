@@ -3,9 +3,10 @@ import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
 import { Screen } from '../../src/components/Screen';
-import type { Recipe } from '../../src/data';
+import { formatSavedDate, type Recipe } from '../../src/data';
 import { useRecipes } from '../../src/store';
 import { styles } from '../../src/styles';
+import { colors } from '../../src/theme';
 
 export default function LinkImporterScreen() {
   const { addRecipe } = useRecipes();
@@ -47,7 +48,7 @@ export default function LinkImporterScreen() {
       sourceUrl: url,
       sourceType,
       favorite: false,
-      addedAt: '2026.06.30',
+      addedAt: formatSavedDate(new Date()),
     };
 
     addRecipe(recipe);
@@ -67,7 +68,7 @@ export default function LinkImporterScreen() {
           <TextInput
             style={styles.input}
             placeholder="https://"
-            placeholderTextColor="#8C7A70"
+            placeholderTextColor={colors.placeholder}
             value={linkInput}
             onChangeText={setLinkInput}
             autoCapitalize="none"

@@ -1,8 +1,10 @@
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import type { Recipe } from '../data';
 import { styles } from '../styles';
-import { TagRow } from './TagRow';
+import { colors } from '../theme';
+import { Icon } from './Icon';
+import { RecipePhoto } from './RecipePhoto';
 
 export function RecipeListCard({
   recipe,
@@ -14,27 +16,45 @@ export function RecipeListCard({
   onFavorite: () => void;
 }) {
   return (
-    <Pressable onPress={onPress} style={styles.listCard}>
-      <View style={styles.listCardHeader}>
-        {recipe.photo ? (
-          <Image source={{ uri: recipe.photo }} style={styles.listCardImage} />
-        ) : (
-          <Text style={styles.listCardEmoji}>{recipe.image}</Text>
-        )}
-        <View style={styles.listCardTextBlock}>
-          <Text style={styles.listCardTitle}>{recipe.title}</Text>
-          <Text style={styles.listCardMeta}>
-            {recipe.category} · {recipe.addedAt}
+    <View style={styles.card}>
+      <Pressable
+        onPress={onPress}
+        style={styles.cardPressable}
+        accessibilityRole="link"
+        accessibilityLabel={recipe.title}
+      >
+        <RecipePhoto recipe={recipe} style={styles.cardPhoto} />
+        <View style={styles.cardBody}>
+          <Text style={styles.cardTitle} numberOfLines={1}>
+            {recipe.title}
           </Text>
+          <View style={styles.metaRow}>
+            {recipe.cookTime ? (
+              <View style={styles.metaItem}>
+                <Icon name="clock" size={14} color={colors.muted} />
+                <Text style={styles.metaText}>{recipe.cookTime}</Text>
+              </View>
+            ) : null}
+            <Text style={styles.metaText}>{recipe.category}</Text>
+            {typeof recipe.rating === 'number' ? (
+              <View style={styles.metaItem}>
+                <Icon name="star" size={14} color={colors.star} />
+                <Text style={styles.metaText}>{recipe.rating.toFixed(1)}</Text>
+              </View>
+            ) : null}
+          </View>
         </View>
-        <Pressable hitSlop={8} onPress={onFavorite}>
-          <Text style={styles.favoriteToggle}>{recipe.favorite ? '★' : '☆'}</Text>
-        </Pressable>
-      </View>
-      <Text style={styles.cardSnippet} numberOfLines={2}>
-        {recipe.ingredients.join(' · ')}
-      </Text>
-      <TagRow tags={recipe.tags} />
-    </Pressable>
+      </Pressable>
+      <Pressable
+        onPress={onFavorite}
+        style={styles.cardHeart}
+        hitSlop={4}
+        accessibilityRole="button"
+        accessibilityLabel={recipe.favorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+        accessibilityState={{ selected: recipe.favorite }}
+      >
+        <Icon name="heart" size={20} fill={recipe.favorite ? colors.butter : 'none'} />
+      </Pressable>
+    </View>
   );
 }

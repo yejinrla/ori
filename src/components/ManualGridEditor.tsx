@@ -2,6 +2,7 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 
 import type { ManualItemRow } from '../data';
 import { styles } from '../styles';
+import { colors } from '../theme';
 
 export function ManualGridEditor({
   rows,
@@ -34,14 +35,14 @@ export function ManualGridEditor({
             value={row.name}
             onChangeText={(value) => onNameChange(row.id, value)}
             placeholder={namePlaceholder}
-            placeholderTextColor="#9A877C"
+            placeholderTextColor={colors.placeholder}
           />
           <TextInput
             style={[styles.manualGridInput, styles.manualGridAmountInput]}
             value={row.amount}
             onChangeText={(value) => onAmountChange(row.id, value)}
             placeholder={amountPlaceholder}
-            placeholderTextColor="#9A877C"
+            placeholderTextColor={colors.placeholder}
           />
           <Pressable
             style={styles.manualGridDelete}

@@ -4,11 +4,19 @@ import { useEffect, useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { FormField } from '../../src/components/FormField';
+import { Icon } from '../../src/components/Icon';
 import { ManualGridEditor } from '../../src/components/ManualGridEditor';
 import { Screen } from '../../src/components/Screen';
-import { emptyManualForm, splitIngredientText, type ManualItemRow, type Recipe } from '../../src/data';
+import {
+  emptyManualForm,
+  formatSavedDate,
+  splitIngredientText,
+  type ManualItemRow,
+  type Recipe,
+} from '../../src/data';
 import { useRecipes } from '../../src/store';
 import { styles } from '../../src/styles';
+import { colors } from '../../src/theme';
 
 export default function ManualFormScreen() {
   const { editId } = useLocalSearchParams<{ editId?: string }>();
@@ -130,7 +138,7 @@ export default function ManualFormScreen() {
       photo: manualForm.photo ?? undefined,
       sourceType: editingRecipe?.sourceType ?? 'manual',
       favorite: editingRecipe?.favorite ?? false,
-      addedAt: editingRecipe?.addedAt ?? '2026.06.30',
+      addedAt: editingRecipe?.addedAt ?? formatSavedDate(new Date()),
       cookTime: editingRecipe?.cookTime,
       rating: editingRecipe?.rating,
       sourceUrl: editingRecipe?.sourceUrl,
@@ -146,7 +154,7 @@ export default function ManualFormScreen() {
   };
 
   return (
-    <Screen back title={isEditing ? '레시피 수정' : '직접 작성'}>
+    <Screen back title={isEditing ? '레시피 수정' : '레시피 추가'}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={[styles.screenDescription, styles.manualScreenDescription]}>
           {isEditing
@@ -173,7 +181,9 @@ export default function ManualFormScreen() {
               </>
             ) : (
               <View style={styles.photoUploadPlaceholder}>
-                <Text style={styles.photoUploadPlus}>+</Text>
+                <View style={styles.photoUploadIcon}>
+                  <Icon name="plus" size={22} strokeWidth={2.4} />
+                </View>
                 <Text style={styles.photoUploadTitle}>사진 등록</Text>
                 <Text style={styles.photoUploadDescription}>
                   레시피 사진을 올리면 카드와 상세 화면에 함께 보여요.
@@ -187,7 +197,7 @@ export default function ManualFormScreen() {
               value={manualForm.title}
               onChangeText={(value) => setManualForm((current) => ({ ...current, title: value }))}
               placeholder="예: 김치찌개"
-              placeholderTextColor="#8C7A70"
+              placeholderTextColor={colors.placeholder}
             />
           </FormField>
           <FormField label="카테고리">
@@ -196,7 +206,7 @@ export default function ManualFormScreen() {
               value={manualForm.category}
               onChangeText={(value) => setManualForm((current) => ({ ...current, category: value }))}
               placeholder="예: 한식"
-              placeholderTextColor="#8C7A70"
+              placeholderTextColor={colors.placeholder}
             />
           </FormField>
           <FormField label="재료">
@@ -232,7 +242,7 @@ export default function ManualFormScreen() {
               value={manualForm.steps}
               onChangeText={(value) => setManualForm((current) => ({ ...current, steps: value }))}
               placeholder={'한 줄에 하나씩 입력\n재료를 손질한다\n양념을 섞는다'}
-              placeholderTextColor="#8C7A70"
+              placeholderTextColor={colors.placeholder}
             />
           </FormField>
           <FormField label="태그">
@@ -241,7 +251,7 @@ export default function ManualFormScreen() {
               value={manualForm.tags}
               onChangeText={(value) => setManualForm((current) => ({ ...current, tags: value }))}
               placeholder="#간단 #매운맛"
-              placeholderTextColor="#8C7A70"
+              placeholderTextColor={colors.placeholder}
             />
           </FormField>
           <FormField label="메모">
@@ -251,7 +261,7 @@ export default function ManualFormScreen() {
               value={manualForm.memo}
               onChangeText={(value) => setManualForm((current) => ({ ...current, memo: value }))}
               placeholder="예: 나는 설탕 조금 줄임"
-              placeholderTextColor="#8C7A70"
+              placeholderTextColor={colors.placeholder}
             />
           </FormField>
           <Pressable style={styles.primaryButton} onPress={createManualRecipe}>
