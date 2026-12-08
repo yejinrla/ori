@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 
-import { initialRecipes, type Recipe } from './data';
+import { initialCookingLog, initialRecipes, type DayMeals, type MealKey, type Recipe } from './data';
 
 type RecipeStore = {
   recipes: Recipe[];
@@ -8,12 +8,17 @@ type RecipeStore = {
   updateRecipe: (recipe: Recipe) => void;
   toggleFavorite: (recipeId: string) => void;
   getRecipe: (recipeId: string) => Recipe | undefined;
+  cookingLog: Record<string, DayMeals>;
+  logCooking: (dateIso: string, meal: MealKey, recipeId: string) => void;
 };
 
 const RecipeContext = createContext<RecipeStore | null>(null);
 
+const emptyDay: DayMeals = { breakfast: [], lunch: [], dinner: [] };
+
 export function RecipeProvider({ children }: { children: ReactNode }) {
   const [recipes, setRecipes] = useState<Recipe[]>(initialRecipes);
+  const [cookingLog, setCookingLog] = useState<Record<string, DayMeals>>(initialCookingLog);
 
   const value = useMemo<RecipeStore>(
     () => ({
@@ -30,8 +35,17 @@ export function RecipeProvider({ children }: { children: ReactNode }) {
           ),
         ),
       getRecipe: (recipeId) => recipes.find((recipe) => recipe.id === recipeId),
+      cookingLog,
+      logCooking: (dateIso, meal, recipeId) =>
+        setCookingLog((current) => {
+          const day = current[dateIso] ?? emptyDay;
+          if (day[meal].includes(recipeId)) {
+            return current;
+          }
+          return { ...current, [dateIso]: { ...day, [meal]: [...day[meal], recipeId] } };
+        }),
     }),
-    [recipes],
+    [recipes, cookingLog],
   );
 
   return <RecipeContext.Provider value={value}>{children}</RecipeContext.Provider>;

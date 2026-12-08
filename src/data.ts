@@ -118,8 +118,10 @@ export const emptyManualForm: ManualRecipeForm = {
   tags: '',
 };
 
-// 요리한 날짜(ISO) → 끼니별 레시피 id 목록
-export const cookingLog: Record<string, DayMeals> = {
+export type MealKey = keyof DayMeals;
+
+// 요리한 날짜(ISO) → 끼니별 레시피 id 목록 (예시 기록, 실제 기록은 store에서 관리)
+export const initialCookingLog: Record<string, DayMeals> = {
   '2026-06-25': { breakfast: [], lunch: ['2'], dinner: [] },
   '2026-06-27': { breakfast: [], lunch: [], dinner: ['1'] },
   '2026-06-28': { breakfast: ['3'], lunch: [], dinner: [] },
@@ -128,21 +130,37 @@ export const cookingLog: Record<string, DayMeals> = {
 };
 
 export const mealSlots = [
-  { key: 'breakfast', label: '아침', emoji: '🌅' },
-  { key: 'lunch', label: '점심', emoji: '☀️' },
-  { key: 'dinner', label: '저녁', emoji: '🌙' },
+  { key: 'breakfast', label: '아침' },
+  { key: 'lunch', label: '점심' },
+  { key: 'dinner', label: '저녁' },
 ] as const;
 
 export const weekdayLabels = ['일', '월', '화', '수', '목', '금', '토'];
 
-export const categoryColors: Record<string, string> = {
-  한식: '#D85C43',
-  간식: '#E8A93B',
-  다이어트: '#5C8D69',
-  양식: '#B36A5E',
-  일식: '#64748B',
-  default: '#A26A42',
-};
+// 필터 칩 기본 카테고리. 레시피에 이 밖의 카테고리가 있으면 목록 화면에서 뒤에 덧붙인다.
+export const baseCategories = ['한식', '일식', '중식', '양식', '간식', '디저트', '술안주'];
+
+const pad2 = (value: number) => String(value).padStart(2, '0');
+
+export function toIsoDate(date: Date) {
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+}
+
+export function todayIso() {
+  return toIsoDate(new Date());
+}
+
+/** 저장일 표기: 2026.06.30 */
+export function formatSavedDate(date: Date) {
+  return `${date.getFullYear()}.${pad2(date.getMonth() + 1)}.${pad2(date.getDate())}`;
+}
+
+/** 지금 시각 기준으로 가장 그럴듯한 끼니 */
+export function mealForHour(hour: number): MealKey {
+  if (hour < 11) return 'breakfast';
+  if (hour < 16) return 'lunch';
+  return 'dinner';
+}
 
 export function splitIngredientText(item: string) {
   const normalized = item.trim();

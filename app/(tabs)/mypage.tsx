@@ -25,11 +25,11 @@ export default function MyPageScreen() {
 
         <View style={styles.mypageStatsRow}>
           <View style={styles.mypageStat}>
-            <Text style={styles.mypageStatvalue}>{recipes.length}</Text>
+            <Text style={styles.mypageStatValue}>{recipes.length}</Text>
             <Text style={styles.mypageStatLabel}>저장한 레시피</Text>
           </View>
           <View style={styles.mypageStat}>
-            <Text style={styles.mypageStatvalue}>{favoriteCount}</Text>
+            <Text style={styles.mypageStatValue}>{favoriteCount}</Text>
             <Text style={styles.mypageStatLabel}>즐겨찾기</Text>
           </View>
         </View>
