@@ -10,6 +10,7 @@ export type Recipe = {
   image: string;
   photo?: string;
   cookTime?: string;
+  servings?: number;
   rating?: number;
   sourceUrl?: string;
   sourceType: 'manual' | 'youtube' | 'instagram' | 'blog';
@@ -23,13 +24,19 @@ export type ManualItemRow = {
   amount: string;
 };
 
+export type ManualStepRow = {
+  id: string;
+  text: string;
+};
+
 export type ManualRecipeForm = {
   title: string;
   category: string;
+  servings: string;
   photo: string | null;
   ingredients: ManualItemRow[];
   seasonings: ManualItemRow[];
-  steps: string;
+  steps: ManualStepRow[];
   memo: string;
   tags: string;
 };
@@ -104,6 +111,7 @@ export const initialRecipes: Recipe[] = [
 export const emptyManualForm: ManualRecipeForm = {
   title: '',
   category: '',
+  servings: '',
   photo: null,
   ingredients: [
     { id: 'ingredient-1', name: '', amount: '' },
@@ -113,7 +121,7 @@ export const emptyManualForm: ManualRecipeForm = {
     { id: 'seasoning-1', name: '', amount: '' },
     { id: 'seasoning-2', name: '', amount: '' },
   ],
-  steps: '',
+  steps: [{ id: 'step-0', text: '' }],
   memo: '',
   tags: '',
 };

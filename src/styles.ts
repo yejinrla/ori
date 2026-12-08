@@ -1014,8 +1014,69 @@ export const styles = StyleSheet.create({
     minHeight: 96,
     textAlignVertical: 'top',
   },
-  stepsTextArea: {
-    minHeight: 132,
+  servingsInputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  servingsInput: {
+    flex: 1,
+    minWidth: 0,
+  },
+  servingsUnit: {
+    fontFamily: fonts.medium,
+    fontSize: 15,
+    color: colors.muted,
+  },
+  fieldError: {
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    color: colors.danger,
+  },
+  manualSteps: {
+    gap: 10,
+  },
+  manualStepCard: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    padding: 14,
+  },
+  manualStepHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    minHeight: 44,
+  },
+  manualStepLabel: {
+    fontFamily: fonts.bold,
+    fontSize: 13,
+    color: colors.ink,
+    backgroundColor: colors.butter,
+    borderRadius: radius.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  manualStepDelete: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  manualStepInput: {
+    minHeight: 88,
+    paddingHorizontal: 0,
+    paddingVertical: 10,
+    lineHeight: 23,
+  },
+  manualStepAddButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    minHeight: 46,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.chipBorder,
   },
   primaryButton: {
     backgroundColor: colors.butter,

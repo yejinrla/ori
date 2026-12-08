@@ -6,14 +6,20 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CalendarTabIcon } from './CalendarTabIcon';
 import { MyPageTabIcon } from './MyPageTabIcon';
 import { RecipeTabIcon } from './RecipeTabIcon';
+import { Icon as AppIcon } from './Icon';
 import { styles } from '../styles';
 import { colors } from '../theme';
 
 const tabItems = [
-  { name: 'index', label: '레시피', Icon: RecipeTabIcon },
+  { name: 'index', label: '홈', Icon: HomeTabIcon },
+  { name: 'recipes', label: '레시피북', Icon: RecipeTabIcon },
   { name: 'calendar', label: '캘린더', Icon: CalendarTabIcon },
   { name: 'mypage', label: '마이', Icon: MyPageTabIcon },
 ] as const;
+
+function HomeTabIcon({ color }: { color: string }) {
+  return <AppIcon name="bowl" size={24} color={color} />;
+}
 
 /** 하단 safe area 포함 패딩. 목록의 + 버튼도 같은 값을 쓴다. */
 export function useTabBarBottomPadding() {

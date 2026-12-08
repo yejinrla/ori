@@ -23,7 +23,9 @@ export function RecipeProvider({ children }: { children: ReactNode }) {
   const value = useMemo<RecipeStore>(
     () => ({
       recipes,
-      addRecipe: (recipe) => setRecipes((current) => [recipe, ...current]),
+      addRecipe: (recipe) => setRecipes((current) =>
+        current.some((item) => item.id === recipe.id) ? current : [recipe, ...current],
+      ),
       updateRecipe: (updatedRecipe) =>
         setRecipes((current) =>
           current.map((recipe) => (recipe.id === updatedRecipe.id ? updatedRecipe : recipe)),

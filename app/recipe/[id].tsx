@@ -101,6 +101,11 @@ export default function RecipeDetailScreen() {
               {recipe.title}
             </Text>
             <View style={styles.badgeRow}>
+              {recipe.servings ? (
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{recipe.servings}인분</Text>
+                </View>
+              ) : null}
               {recipe.cookTime ? (
                 <View style={styles.badge}>
                   <Icon name="clock" size={14} />

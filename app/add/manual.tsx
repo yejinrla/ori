@@ -1,6 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { FormField } from '../../src/components/FormField';
@@ -22,8 +22,14 @@ export default function ManualFormScreen() {
   const { editId } = useLocalSearchParams<{ editId?: string }>();
   const { addRecipe, getRecipe, updateRecipe } = useRecipes();
   const [manualForm, setManualForm] = useState(emptyManualForm);
+  const nextStepId = useRef(0);
   const editingRecipe = editId ? getRecipe(editId) : undefined;
   const isEditing = Boolean(editingRecipe);
+  const servingsText = manualForm.servings.trim();
+  const servings = servingsText ? Number(servingsText) : undefined;
+  const servingsInvalid = Boolean(servingsText) && (
+    !/^\d+$/.test(servingsText) || !Number.isSafeInteger(servings) || Number(servings) < 1
+  );
 
   useEffect(() => {
     if (!editingRecipe) {
@@ -46,10 +52,13 @@ export default function ManualFormScreen() {
     setManualForm({
       title: editingRecipe.title,
       category: editingRecipe.category,
+      servings: editingRecipe.servings?.toString() ?? '',
       photo: editingRecipe.photo ?? null,
       ingredients: toRows(editingRecipe.ingredients, 'ingredient'),
       seasonings: toRows(editingRecipe.seasonings, 'seasoning'),
-      steps: editingRecipe.steps.join('\n'),
+      steps: editingRecipe.steps.length
+        ? editingRecipe.steps.map((text, index) => ({ id: `step-${index}`, text }))
+        : [{ id: 'step-0', text: '' }],
       memo: editingRecipe.memo,
       tags: editingRecipe.tags.join(' '),
     });
@@ -107,7 +116,7 @@ export default function ManualFormScreen() {
   };
 
   const createManualRecipe = () => {
-    if (!manualForm.title.trim()) {
+    if (!manualForm.title.trim() || servingsInvalid) {
       return;
     }
 
@@ -115,16 +124,11 @@ export default function ManualFormScreen() {
       rows
         .map((row) => [row.name.trim(), row.amount.trim()].filter(Boolean).join(' '))
         .filter(Boolean);
-    const toStepList = (value: string) =>
-      value
-        .split('\n')
-        .map((item) => item.trim())
-        .filter(Boolean);
-
     const recipe: Recipe = {
       id: editingRecipe?.id ?? Date.now().toString(),
       title: manualForm.title.trim(),
       category: manualForm.category.trim() || '기타',
+      servings,
       tags: manualForm.tags
         .split(/[,\s]+/)
         .map((item) => item.trim())
@@ -132,7 +136,7 @@ export default function ManualFormScreen() {
         .map((item) => (item.startsWith('#') ? item : `#${item}`)),
       ingredients: toList(manualForm.ingredients),
       seasonings: toList(manualForm.seasonings),
-      steps: toStepList(manualForm.steps),
+      steps: manualForm.steps.map((step) => step.text.trim()).filter(Boolean),
       memo: manualForm.memo.trim(),
       image: editingRecipe?.image ?? '🍳',
       photo: manualForm.photo ?? undefined,
@@ -209,6 +213,27 @@ export default function ManualFormScreen() {
               placeholderTextColor={colors.placeholder}
             />
           </FormField>
+          <FormField label="인분 (선택)">
+            <View style={styles.servingsInputRow}>
+              <TextInput
+                accessibilityLabel="인분"
+                accessibilityHint="1 이상의 인원수를 입력하세요. 비워두어도 됩니다."
+                style={[styles.input, styles.servingsInput]}
+                value={manualForm.servings}
+                onChangeText={(value) => setManualForm((current) => ({ ...current, servings: value }))}
+                keyboardType="number-pad"
+                inputMode="numeric"
+                placeholder="예: 2"
+                placeholderTextColor={colors.placeholder}
+              />
+              <Text style={styles.servingsUnit}>인분</Text>
+            </View>
+            {servingsInvalid ? (
+              <Text style={styles.fieldError} accessibilityLiveRegion="polite">
+                인분은 1 이상의 정수로 입력해주세요.
+              </Text>
+            ) : null}
+          </FormField>
           <FormField label="재료">
             <ManualGridEditor
               rows={manualForm.ingredients}
@@ -236,14 +261,62 @@ export default function ManualFormScreen() {
             />
           </FormField>
           <FormField label="조리 순서">
-            <TextInput
-              style={[styles.input, styles.textArea, styles.stepsTextArea]}
-              multiline
-              value={manualForm.steps}
-              onChangeText={(value) => setManualForm((current) => ({ ...current, steps: value }))}
-              placeholder={'한 줄에 하나씩 입력\n재료를 손질한다\n양념을 섞는다'}
-              placeholderTextColor={colors.placeholder}
-            />
+            <View style={styles.manualSteps}>
+              {manualForm.steps.map((step, index) => (
+                <View key={step.id} style={styles.manualStepCard}>
+                  <View style={styles.manualStepHeader}>
+                    <Text style={styles.manualStepLabel}>{index + 1}단계</Text>
+                    {manualForm.steps.length > 1 ? (
+                      <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel={`${index + 1}단계 삭제`}
+                        style={styles.manualStepDelete}
+                        onPress={() =>
+                          setManualForm((current) => ({
+                            ...current,
+                            steps: current.steps.length > 1
+                              ? current.steps.filter((item) => item.id !== step.id)
+                              : current.steps,
+                          }))
+                        }
+                      >
+                        <Text style={styles.photoUploadRemove}>삭제</Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
+                  <TextInput
+                    accessibilityLabel={`${index + 1}단계 조리 설명`}
+                    style={[styles.input, styles.textArea, styles.manualStepInput]}
+                    multiline
+                    value={step.text}
+                    onChangeText={(text) =>
+                      setManualForm((current) => ({
+                        ...current,
+                        steps: current.steps.map((item) =>
+                          item.id === step.id ? { ...item, text } : item,
+                        ),
+                      }))
+                    }
+                    placeholder={index === 0 ? '예: 재료를 먹기 좋은 크기로 손질해주세요.' : '다음 조리 방법을 입력해주세요.'}
+                    placeholderTextColor={colors.placeholder}
+                  />
+                </View>
+              ))}
+              <Pressable
+                accessibilityRole="button"
+                style={styles.manualStepAddButton}
+                onPress={() => {
+                  const id = `new-step-${nextStepId.current++}`;
+                  setManualForm((current) => ({
+                    ...current,
+                    steps: [...current.steps, { id, text: '' }],
+                  }));
+                }}
+              >
+                <Icon name="plus" size={16} />
+                <Text style={styles.manualGridAddText}>단계 추가</Text>
+              </Pressable>
+            </View>
           </FormField>
           <FormField label="태그">
             <TextInput
