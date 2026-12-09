@@ -12,6 +12,13 @@ import { useRecipes } from '../../src/store';
 import { styles } from '../../src/styles';
 import { cardShadow, colors, fonts, radius, TAB_BAR_CONTENT_HEIGHT } from '../../src/theme';
 
+const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+/** 홈 제목 아래 날짜. 예: 12월 9일 수요일 */
+function formatToday(date = new Date()) {
+  return `${date.getMonth() + 1}월 ${date.getDate()}일 ${WEEKDAYS[date.getDay()]}요일`;
+}
+
 export default function HomeScreen() {
   const { recipes } = useRecipes();
   const [query, setQuery] = useState('');
@@ -33,12 +40,12 @@ export default function HomeScreen() {
         <View style={home.header}>
           <View style={home.brand}>
             <Text style={home.title} accessibilityRole="header">오늘의 요리</Text>
-            <ChefHatGlyph size={26} />
+            {/* '오' 글자가 요리사 모자를 쓴 것처럼 첫 글자 위에 비스듬히 얹는다 */}
+            <View style={home.hat} importantForAccessibility="no-hide-descendants">
+              <ChefHatGlyph size={30} />
+            </View>
           </View>
-          <View style={home.countPill}>
-            <Icon name="bowl" size={15} color={colors.primaryDeep} strokeWidth={2.2} />
-            <Text style={home.countText}>레시피 {recipes.length}개</Text>
-          </View>
+          <Text style={home.date}>{formatToday()}</Text>
         </View>
 
         <View
@@ -112,19 +119,12 @@ export default function HomeScreen() {
 
 const home = StyleSheet.create({
   content: { paddingHorizontal: 20, paddingTop: 14, gap: 16 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  title: { fontFamily: fonts.display, fontSize: 25, color: colors.ink },
-  countPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: radius.pill,
-    backgroundColor: colors.honeySoft,
-  },
-  countText: { fontFamily: fonts.display, fontSize: 13, color: colors.primaryDeep },
+  // 모자가 제목 위로 튀어나오는 만큼 위를 띄운다
+  header: { alignItems: 'center', paddingTop: 26 },
+  brand: { position: 'relative' },
+  title: { fontFamily: fonts.display, fontSize: 28, lineHeight: 36, color: colors.ink },
+  hat: { position: 'absolute', left: -9, top: -27, transform: [{ rotate: '-12deg' }] },
+  date: { marginTop: 2, fontFamily: fonts.body, fontSize: 13, color: colors.muted },
   sceneCard: {
     borderRadius: 28,
     overflow: 'hidden',
