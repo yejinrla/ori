@@ -29,43 +29,13 @@ export const colors = {
   shadow: '#7A5535',
 } as const;
 
-// 오리·주방 일러스트 색. 선은 한 가지 밤색으로 통일한다.
+// 홈의 작은 SVG 그림(레시피 북·편지·요리사 모자) 색. 오리와 주방은 그림 파일(assets)을 쓴다.
 export const art = {
   outline: '#4E3727',
-  duck: '#FFFCF4',
-  duckShade: '#EDE3D6',
-  bill: '#F6A83C',
-  blush: '#F6B7A0',
-  wood: '#D9A46F',
   woodDark: '#B97E4C',
-  wall: '#FBEBD5',
-  // 주방 그림 (Gemini 주방 배경에서 뽑은 색)
-  frame: '#FFFAF2', // 창틀, 커튼, 흰 병, 전구
-  wallShadow: '#E7C7A2', // 창턱·선반 아래 그림자, 커튼 주름
-  woodEdge: '#C98959', // 조리대 앞 모서리, 선반 받침
-  woodDeep: '#A06940', // 수납장 걸레받이, 손잡이
-  floor: '#EFC99C',
-  fridge: '#D1E5EE',
-  fridgeSide: '#A8C4CF',
-  metal: '#DED8CC', // 뒤집개, 국자
-  sky: '#CFE5F0',
-  leaf: '#8CB463',
-  pot: '#E39B6E',
   lamp: '#F5C766',
   clothLine: '#EFC1AA',
   paper: '#FFF8EC',
-  pan: '#5B5552',
-  panInner: '#6F6764',
-  panRim: '#7E7672',
-  steam: '#F2A640',
-  bookCover: '#A86F4C',
-  bookCoverDark: '#9A6442',
-  pageLine: '#E6D3B8',
-  heart: '#E4605A',
-  mouth: '#C2553C',
-  tongue: '#E88A6E',
-  sparkle: '#F5C766',
-  snore: '#9A6640',
 } as const;
 
 export const fonts = {

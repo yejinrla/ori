@@ -78,7 +78,7 @@ export default function MailboxScreen() {
         ) : (
           <>
             <View style={mail.intro}>
-              <Duck size={110} holding="letter" mood={hasUnread ? 'surprised' : 'default'} />
+              <Duck size={110} pose={hasUnread ? 'letterSurprised' : 'letter'} />
               <Text style={mail.title}>당신을 위한 작은 편지</Text>
               <Text style={mail.description}>주방에서 준비한 요리 팁과{ '\n' }이웃 오리의 첫 레시피를 읽어보세요.</Text>
             </View>
