@@ -45,7 +45,7 @@ export default function HomeScreen() {
           style={home.sceneCard}
           accessible
           accessibilityRole="image"
-          accessibilityLabel="요리사 모자를 쓴 오리가 주방 조리대에서 레시피 북을 읽고 있어요. 오늘은 뭐 해볼까?"
+          accessibilityLabel="요리사 모자를 쓴 오리가 주방 식탁에서 레시피 북을 읽고 있어요. 오늘은 뭐 해볼까?"
         >
           <KitchenScene />
           <View style={home.bubble}>
@@ -134,8 +134,8 @@ const home = StyleSheet.create({
   },
   bubble: {
     position: 'absolute',
-    left: '58%',
-    top: '6%',
+    left: '55%',
+    top: '27%',
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 18,

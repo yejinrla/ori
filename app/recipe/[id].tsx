@@ -297,7 +297,7 @@ function ChecklistSection({
           </Text>
           {hint ? <Text style={styles.sectionHint}>{hint}</Text> : null}
         </View>
-        {withDuck ? <Duck size={76} holding="pan" /> : null}
+        {withDuck ? <Duck size={76} pose="pan" /> : null}
       </View>
       <View>
         {items.map((item, index) => {
@@ -352,7 +352,7 @@ function MealSheet({
                 오늘 {now.getMonth() + 1}월 {now.getDate()}일 식단에 기록돼요
               </Text>
             </View>
-            <Duck size={64} holding="pan" mood="happy" />
+            <Duck size={64} pose="panHappy" />
           </View>
           <View style={styles.mealOptions}>
             {mealSlots.map((meal) => {

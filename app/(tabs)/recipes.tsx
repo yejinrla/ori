@@ -114,7 +114,7 @@ export default function RecipesScreen() {
       >
         {visibleRecipes.length === 0 ? (
           <View style={styles.emptyState}>
-            <Duck size={96} mood={isFiltered ? 'sad' : 'cheer'} style={styles.emptyDuck} />
+            <Duck size={96} pose={isFiltered ? 'sad' : 'cheer'} style={styles.emptyDuck} />
             <Text style={styles.emptyTitle}>
               {isFiltered ? '조건에 맞는 레시피가 없어요' : '아직 저장한 레시피가 없어요'}
             </Text>

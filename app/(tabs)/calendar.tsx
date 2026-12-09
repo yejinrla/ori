@@ -150,7 +150,7 @@ export default function CalendarScreen() {
           </Text>
           {selectedDate && !hasAnyMeal ? (
             <View style={styles.calEmptyDay}>
-              <Duck size={66} mood="sleepy" />
+              <Duck size={66} pose="sleepy" />
               <View style={styles.calEmptyDayText}>
                 <Text style={styles.calRecipeTitle}>이 날은 기록이 없어요</Text>
                 <Text style={styles.calRecipeMeta}>레시피에서 '해먹었어요'를 누르면 여기에 남아요.</Text>
