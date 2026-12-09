@@ -152,28 +152,29 @@ export function DuckFigure({
       ) : null}
 
       {holding === 'pan' ? (
+        // 보는 쪽(오른쪽) 앞으로 팬을 내밀고, 뒤쪽 날개가 몸을 가로질러 손잡이를 잡는다
         <G>
           <Path
-            d="M196 812 C180 790 212 780 196 756 M246 800 C230 778 262 768 246 742 M296 812 C280 790 312 780 296 756"
+            d="M827 812 C811 790 843 780 827 756 M777 800 C761 778 793 768 777 742 M727 812 C711 790 743 780 727 756"
             fill="none"
             stroke={art.steam}
             strokeWidth={lineWidth}
             strokeLinecap="round"
           />
-          <Path d="M392 902 L522 870" fill="none" stroke={art.outline} strokeWidth={lineWidth * 3.4} strokeLinecap="round" />
-          <Path d="M392 902 L522 870" fill="none" stroke={art.pan} strokeWidth={lineWidth * 1.6} strokeLinecap="round" />
-          <Ellipse cx={248} cy={906} rx={152} ry={64} fill={art.pan} {...stroke} />
-          <Ellipse cx={248} cy={896} rx={118} ry={42} fill={art.panInner} />
+          <Path d="M631 902 L501 870" fill="none" stroke={art.outline} strokeWidth={lineWidth * 3.4} strokeLinecap="round" />
+          <Path d="M631 902 L501 870" fill="none" stroke={art.pan} strokeWidth={lineWidth * 1.6} strokeLinecap="round" />
+          <Ellipse cx={775} cy={906} rx={152} ry={64} fill={art.pan} {...stroke} />
+          <Ellipse cx={775} cy={896} rx={118} ry={42} fill={art.panInner} />
           <Path
-            d="M150 918 C200 946 300 950 352 924"
+            d="M873 918 C823 946 723 950 671 924"
             fill="none"
             stroke={art.panRim}
             strokeWidth={lineWidth * 0.7}
             strokeLinecap="round"
           />
-          <Path d="M470 958 C520 960 566 942 590 902" fill="none" {...stroke} />
+          <Path d="M262 880 C300 934 380 948 458 926" fill="none" {...stroke} />
           <Path
-            d="M512 832 C554 818 596 842 594 880 C592 910 562 928 532 922 C546 906 540 892 522 888 C538 876 532 858 512 856 C500 850 500 838 512 832 Z"
+            d="M511 832 C469 818 427 842 429 880 C431 910 461 928 491 922 C477 906 483 892 501 888 C485 876 491 858 511 856 C523 850 523 838 511 832 Z"
             fill={art.duck}
             {...stroke}
           />
