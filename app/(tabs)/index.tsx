@@ -1,91 +1,182 @@
 import { router } from 'expo-router';
-import { ImageBackground, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Svg, { Path, Rect } from 'react-native-svg';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { useTabBarBottomPadding } from '../../src/components/CustomTabBar';
+import { BookArt, ChefHatGlyph, KitchenScene, LetterArt } from '../../src/components/Duck';
 import { Icon } from '../../src/components/Icon';
 import { Screen } from '../../src/components/Screen';
 import { kitchenLetters } from '../../src/mail';
 import { useRecipes } from '../../src/store';
-import { colors, fonts, radius } from '../../src/theme';
+import { styles } from '../../src/styles';
+import { cardShadow, colors, fonts, radius, TAB_BAR_CONTENT_HEIGHT } from '../../src/theme';
 
 export default function HomeScreen() {
   const { recipes } = useRecipes();
+  const [query, setQuery] = useState('');
+  const tabBarBottom = useTabBarBottomPadding();
+
+  const search = () => {
+    const q = query.trim();
+    router.navigate({ pathname: '/recipes', params: { q } });
+    setQuery('');
+  };
+
   return (
     <Screen bare>
-      <ScrollView contentContainerStyle={home.content} showsVerticalScrollIndicator={false}>
-        <View style={home.heading}>
-          <Text style={home.eyebrow}>어서 와요, 오늘도</Text>
-          <Text style={home.title} accessibilityRole="header">오리의 주방</Text>
-          <Text style={home.subtitle}>맛있는 기억이 차곡차곡 쌓이는 곳</Text>
-        </View>
-        <ImageBackground source={require('../../assets/duck-kitchen.png')} style={home.scene} imageStyle={home.sceneImage} resizeMode="cover" accessibilityLabel="앞치마를 두른 귀여운 오리가 있는 아늑한 주방">
-          <View style={home.objects}>
-            <Pressable style={({ pressed }) => [home.book, pressed && home.pressed]} onPress={() => router.push('/recipes')} accessibilityRole="button" accessibilityLabel={`내 레시피 북, 레시피 ${recipes.length}개. 목록 열기`}>
-              <View style={home.bookSpine} />
-              <Text style={home.bookTitle}>{'나의 작은\n레시피 북'}</Text>
-              <Icon name="bowl" size={30} color="#FFFAE9" />
-              <Text style={home.bookCount}>{recipes.length}개</Text>
-              <View style={home.bookRibbon} />
-            </Pressable>
-            <Pressable style={({ pressed }) => [home.mailbox, pressed && home.pressed]} onPress={() => router.push('/mailbox')} accessibilityRole="button" accessibilityLabel="오리의 편지함 열기. 요리 팁과 레시피 편지">
-              <Svg width={78} height={66} viewBox="0 0 78 66">
-                <Path d="M37 41v24h8V41" fill="#9F7453" />
-                <Path d="M7 44V22C7 10 17 4 29 4h22c12 0 20 8 20 20v20z" fill="#C87960" stroke="#8D5143" strokeWidth={2} />
-                <Path d="M7 44V24c0-11 6-18 16-18s16 7 16 18v20" fill="#EAA58B" stroke="#8D5143" strokeWidth={2} />
-                <Rect x={14} y={23} width={18} height={14} rx={2} fill="#FFF8E6" />
-                <Path d="m14 24 9 7 9-7M53 25V5h13v10H53" stroke="#8D5143" strokeWidth={2} fill="none" />
-                <Path d="M54 5h12v10H54" fill="#EEC05E" />
-              </Svg>
-              <Text style={home.mailboxLabel}>오리의 편지함</Text>
-            </Pressable>
+      <ScrollView
+        contentContainerStyle={[home.content, { paddingBottom: TAB_BAR_CONTENT_HEIGHT + tabBarBottom + 24 }]}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={home.header}>
+          <View style={home.brand}>
+            <Text style={home.title} accessibilityRole="header">오리의 주방</Text>
+            <ChefHatGlyph size={26} />
           </View>
-        </ImageBackground>
-        <View style={home.below}>
-          <View style={home.speech}><Text style={home.speechText}>오늘은 어떤 맛있는 걸 만들어볼까요?</Text></View>
-          <Pressable style={home.letterCard} onPress={() => router.push('/mailbox')} accessibilityRole="button">
-            <View style={home.envelope}><Text style={home.envelopeText}>✉</Text></View>
-            <View style={home.letterCopy}>
-              <Text style={home.letterTitle}>주방에 편지가 도착했어요</Text>
-              <Text style={home.letterSubtitle}>요리 팁과 이웃 오리의 레시피, {kitchenLetters.length}통</Text>
+          <View style={home.countPill}>
+            <Icon name="bowl" size={15} color={colors.primaryDeep} strokeWidth={2.2} />
+            <Text style={home.countText}>레시피 {recipes.length}개</Text>
+          </View>
+        </View>
+
+        <View
+          style={home.sceneCard}
+          accessible
+          accessibilityRole="image"
+          accessibilityLabel="요리사 모자를 쓴 오리가 주방 식탁에서 레시피 북을 읽고 있어요. 오늘은 뭐 해볼까?"
+        >
+          <KitchenScene />
+          <View style={home.bubble}>
+            <Text style={home.bubbleText}>{'오늘은\n뭐 해볼까?'}</Text>
+            <View style={home.bubbleTail} />
+          </View>
+        </View>
+
+        <View style={styles.searchField}>
+          <Icon name="search" size={20} color={colors.muted} />
+          <TextInput
+            style={styles.searchInput}
+            value={query}
+            onChangeText={setQuery}
+            onSubmitEditing={search}
+            placeholder="레시피 검색"
+            placeholderTextColor={colors.placeholder}
+            returnKeyType="search"
+            accessibilityLabel="레시피 검색"
+          />
+        </View>
+
+        <View style={home.quickRow}>
+          <Pressable
+            style={({ pressed }) => [home.quickCard, pressed && home.pressed]}
+            onPress={() => router.navigate('/recipes')}
+            accessibilityRole="button"
+            accessibilityLabel={`레시피 북, 레시피 ${recipes.length}개. 목록 열기`}
+          >
+            <View style={home.quickIcon}><BookArt size={38} /></View>
+            <View style={home.quickText}>
+              <Text style={home.quickTitle}>레시피 북</Text>
+              <Text style={home.quickSub}>{recipes.length}개 모음</Text>
             </View>
-            <Text style={home.chevron}>›</Text>
+            <Icon name="chevron" size={16} color={colors.muted} strokeWidth={2.2} />
           </Pressable>
-          <Pressable style={home.addButton} onPress={() => router.push('/add/manual')} accessibilityRole="button">
-            <Icon name="plus" size={19} /><Text style={home.addText}>새 레시피 기록하기</Text>
+          <Pressable
+            style={({ pressed }) => [home.quickCard, pressed && home.pressed]}
+            onPress={() => router.push('/mailbox')}
+            accessibilityRole="button"
+            accessibilityLabel={`오리의 편지함, 편지 ${kitchenLetters.length}통. 요리 팁과 레시피 편지`}
+          >
+            <View style={home.quickIcon}><LetterArt size={38} /></View>
+            <View style={home.quickText}>
+              <Text style={home.quickTitle}>편지함</Text>
+              <Text style={home.quickSub}>{kitchenLetters.length}통 도착</Text>
+            </View>
+            <Icon name="chevron" size={16} color={colors.muted} strokeWidth={2.2} />
           </Pressable>
         </View>
+
+        <Pressable
+          style={({ pressed }) => [styles.primaryButton, pressed && styles.primaryButtonPressed]}
+          onPress={() => router.push('/add/manual')}
+          accessibilityRole="button"
+        >
+          <Icon name="plus" size={20} color={colors.onPrimary} strokeWidth={2.4} />
+          <Text style={styles.primaryButtonText}>새 레시피 기록하기</Text>
+        </Pressable>
       </ScrollView>
     </Screen>
   );
 }
 
 const home = StyleSheet.create({
-  content: { paddingBottom: 110, backgroundColor: '#FFFCF5' },
-  heading: { paddingHorizontal: 24, paddingTop: 24, paddingBottom: 18 },
-  eyebrow: { fontFamily: fonts.medium, fontSize: 13, color: '#8A7A61', marginBottom: 6 },
-  title: { fontFamily: fonts.bold, fontSize: 29, color: colors.ink, letterSpacing: -0.8 },
-  subtitle: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted, marginTop: 8 },
-  scene: { width: '100%', aspectRatio: 3 / 4, justifyContent: 'flex-end' },
-  sceneImage: { borderRadius: 24, width: '100%', height: '100%' },
-  objects: { position: 'absolute', right: '5%', top: '30%', alignItems: 'center', gap: 24 },
-  book: { width: 105, minHeight: 146, borderRadius: 8, backgroundColor: '#69876A', borderWidth: 2, borderColor: '#486549', borderRightWidth: 5, padding: 12, paddingLeft: 18, alignItems: 'center', gap: 10, transform: [{ rotate: '5deg' }] },
-  bookSpine: { position: 'absolute', left: 7, top: 0, bottom: 0, width: 2, backgroundColor: '#89A183' },
-  bookTitle: { fontFamily: fonts.bold, color: '#FFFAE9', fontSize: 12, lineHeight: 18, textAlign: 'center' },
-  bookCount: { fontFamily: fonts.bold, fontSize: 17, color: '#FFF2B7', textAlign: 'center' },
-  bookRibbon: { position: 'absolute', bottom: -11, right: 14, width: 12, height: 20, backgroundColor: '#E4B454' },
-  mailbox: { alignItems: 'center', padding: 4, minWidth: 100, minHeight: 95 },
-  mailboxLabel: { fontFamily: fonts.bold, fontSize: 11, color: '#694D3A', backgroundColor: '#FFF6DE', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 5 },
-  pressed: { opacity: 0.75 },
-  speech: { paddingHorizontal: 14, paddingVertical: 13, borderRadius: 16, backgroundColor: '#FFF3D7' },
-  speechText: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 20, textAlign: 'center', color: '#604E38' },
-  below: { paddingHorizontal: 20, paddingTop: 18, gap: 14 },
-  letterCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderWidth: 1, borderColor: '#EBDFC6', borderRadius: radius.lg, backgroundColor: '#FFFCF5' },
-  envelope: { width: 42, height: 42, borderRadius: 14, backgroundColor: '#F7E8C6', alignItems: 'center', justifyContent: 'center' },
-  envelopeText: { fontSize: 23, color: '#8A6745' },
-  letterCopy: { flex: 1 },
-  letterTitle: { fontFamily: fonts.bold, fontSize: 14, color: colors.ink },
-  letterSubtitle: { fontFamily: fonts.regular, fontSize: 11, lineHeight: 17, color: colors.muted, marginTop: 4 },
-  chevron: { fontSize: 25, color: '#9E8B6C' },
-  addButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, backgroundColor: colors.butter, borderRadius: radius.md, minHeight: 50 },
-  addText: { fontFamily: fonts.bold, fontSize: 14, color: colors.ink },
+  content: { paddingHorizontal: 20, paddingTop: 14, gap: 16 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  title: { fontFamily: fonts.bold, fontSize: 25, color: colors.ink, letterSpacing: -0.7 },
+  countPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: radius.pill,
+    backgroundColor: colors.honeySoft,
+  },
+  countText: { fontFamily: fonts.bold, fontSize: 13, color: colors.primaryDeep },
+  sceneCard: {
+    borderRadius: 28,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.card,
+  },
+  bubble: {
+    position: 'absolute',
+    left: '58%',
+    top: '29%',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 18,
+    backgroundColor: colors.card,
+    ...cardShadow,
+    shadowOpacity: 0.14,
+  },
+  bubbleText: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: colors.ink },
+  bubbleTail: {
+    position: 'absolute',
+    left: 10,
+    bottom: -5,
+    width: 12,
+    height: 12,
+    backgroundColor: colors.card,
+    transform: [{ rotate: '45deg' }],
+  },
+  quickRow: { flexDirection: 'row', gap: 10 },
+  quickCard: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 12,
+    paddingLeft: 10,
+    paddingRight: 10,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.card,
+    ...cardShadow,
+  },
+  quickIcon: {
+    width: 46,
+    height: 46,
+    borderRadius: 14,
+    backgroundColor: colors.honeySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  quickText: { flex: 1, minWidth: 0, gap: 3 },
+  quickTitle: { fontFamily: fonts.bold, fontSize: 14, color: colors.ink },
+  quickSub: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
+  pressed: { opacity: 0.8 },
 });

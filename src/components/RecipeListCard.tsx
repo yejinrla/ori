@@ -35,7 +35,16 @@ export function RecipeListCard({
                 <Text style={styles.metaText}>{recipe.cookTime}</Text>
               </View>
             ) : null}
-            <Text style={styles.metaText}>{recipe.category}</Text>
+            <View style={styles.metaItem}>
+              <Icon name="tag" size={14} color={colors.muted} />
+              <Text style={styles.metaText}>{recipe.category}</Text>
+            </View>
+            {recipe.servings ? (
+              <View style={styles.metaItem}>
+                <Icon name="utensils" size={14} color={colors.muted} />
+                <Text style={styles.metaText}>{recipe.servings}인분</Text>
+              </View>
+            ) : null}
             {typeof recipe.rating === 'number' ? (
               <View style={styles.metaItem}>
                 <Icon name="star" size={14} color={colors.star} />
@@ -53,7 +62,12 @@ export function RecipeListCard({
         accessibilityLabel={recipe.favorite ? '즐겨찾기 해제' : '즐겨찾기 추가'}
         accessibilityState={{ selected: recipe.favorite }}
       >
-        <Icon name="heart" size={20} fill={recipe.favorite ? colors.butter : 'none'} />
+        <Icon
+          name="heart"
+          size={20}
+          color={recipe.favorite ? colors.primary : colors.ink}
+          fill={recipe.favorite ? colors.honey : 'none'}
+        />
       </Pressable>
     </View>
   );

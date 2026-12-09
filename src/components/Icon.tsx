@@ -14,7 +14,11 @@ export type IconName =
   | 'check'
   | 'external'
   | 'play'
-  | 'bowl';
+  | 'bowl'
+  | 'chevron'
+  | 'utensils'
+  | 'tag'
+  | 'bulb';
 
 const HEART = 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z';
 const STAR = 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.9z';
@@ -79,6 +83,23 @@ export function Icon({
           <Path d="M3 12h18a9 9 0 0 1-18 0z" {...stroke} />
           <Path d="M8.5 8.5c0-1.3 1-1.7 1-3M12 8.5c0-1.3 1-1.7 1-3M15.5 8.5c0-1.3 1-1.7 1-3" {...stroke} />
         </>
+      ) : null}
+      {name === 'chevron' ? <Path d="M9 5l7 7-7 7" {...stroke} /> : null}
+      {name === 'utensils' ? (
+        <Path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M17 21V3c-2.2 1.2-3 3.6-3 6.5V13h3" {...stroke} />
+      ) : null}
+      {name === 'tag' ? (
+        <>
+          <Path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.4-7.4a1 1 0 0 1-.3-.7z" {...stroke} />
+          <Circle cx={8.5} cy={8.5} r={1.4} {...stroke} />
+        </>
+      ) : null}
+      {name === 'bulb' ? (
+        <Path
+          d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"
+          {...stroke}
+          fill={fill}
+        />
       ) : null}
     </Svg>
   );
