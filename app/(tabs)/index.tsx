@@ -3,8 +3,9 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { useTabBarBottomPadding } from '../../src/components/CustomTabBar';
-import { BookArt, ChefHatGlyph, KitchenScene, LetterArt } from '../../src/components/Duck';
+import { BookArt, ChefHatGlyph, LetterArt } from '../../src/components/Duck';
 import { Icon } from '../../src/components/Icon';
+import { KitchenScene } from '../../src/components/KitchenScene';
 import { Screen } from '../../src/components/Screen';
 import { kitchenLetters } from '../../src/mail';
 import { useRecipes } from '../../src/store';
@@ -44,7 +45,7 @@ export default function HomeScreen() {
           style={home.sceneCard}
           accessible
           accessibilityRole="image"
-          accessibilityLabel="요리사 모자를 쓴 오리가 주방 식탁에서 레시피 북을 읽고 있어요. 오늘은 뭐 해볼까?"
+          accessibilityLabel="요리사 모자를 쓴 오리가 주방 조리대에서 레시피 북을 읽고 있어요. 오늘은 뭐 해볼까?"
         >
           <KitchenScene />
           <View style={home.bubble}>
@@ -134,7 +135,7 @@ const home = StyleSheet.create({
   bubble: {
     position: 'absolute',
     left: '58%',
-    top: '29%',
+    top: '6%',
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 18,

@@ -39,12 +39,19 @@ export const art = {
   wood: '#D9A46F',
   woodDark: '#B97E4C',
   wall: '#FBEBD5',
+  // 주방 그림 (Gemini 주방 배경에서 뽑은 색)
+  frame: '#FFFAF2', // 창틀, 커튼, 흰 병, 전구
+  wallShadow: '#E7C7A2', // 창턱·선반 아래 그림자, 커튼 주름
+  woodEdge: '#C98959', // 조리대 앞 모서리, 선반 받침
+  woodDeep: '#A06940', // 수납장 걸레받이, 손잡이
+  floor: '#EFC99C',
+  fridge: '#D1E5EE',
+  fridgeSide: '#A8C4CF',
+  metal: '#DED8CC', // 뒤집개, 국자
   sky: '#CFE5F0',
   leaf: '#8CB463',
-  leafDark: '#6E9A4A',
   pot: '#E39B6E',
   lamp: '#F5C766',
-  cloth: '#F7D9C8',
   clothLine: '#EFC1AA',
   paper: '#FFF8EC',
   pan: '#5B5552',
