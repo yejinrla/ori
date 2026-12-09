@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "RecipeBook",
+    "name": "오늘의 요리",
     "slug": "recipebook",
     "version": "1.0.0",
     "orientation": "portrait",

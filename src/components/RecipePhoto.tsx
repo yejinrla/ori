@@ -41,7 +41,7 @@ export function RecipePhoto({
     >
       <Icon name="bowl" size={iconSize} color={tint.fg} strokeWidth={1.6} />
       {showLabel ? (
-        <Text style={{ fontFamily: fonts.medium, fontSize: 12, color: tint.fg }}>사진 없음</Text>
+        <Text style={{ fontFamily: fonts.body, fontSize: 12, color: tint.fg }}>사진 없음</Text>
       ) : null}
     </View>
   );

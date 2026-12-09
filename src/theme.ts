@@ -38,10 +38,13 @@ export const art = {
   paper: '#FFF8EC',
 } as const;
 
+// 제목·버튼·강조 라벨은 동글동글한 주아(display), 나머지 글은 부드럽게 읽히는 고운돋움(body).
+// 둘 다 굵기가 하나뿐이라 fontWeight를 주지 않는다(웹에서 가짜 굵게가 된다).
+// 웹 첫 로딩을 가볍게 하려고 둘 다 구글 폰트 원본(OFL)에서 영문·기호와 KS X 1001 한글 2,350자 위주로 줄였다
+// (주아는 원래 그 범위만 있고 힌팅만 뺐다). 그 밖의 드문 글자(예: 똠)는 기기 기본 글꼴로 보인다.
 export const fonts = {
-  regular: 'Pretendard-Regular',
-  medium: 'Pretendard-Medium',
-  bold: 'Pretendard-Bold',
+  display: 'Jua-Regular',
+  body: 'GowunDodum-Regular',
 } as const;
 
 export const radius = {

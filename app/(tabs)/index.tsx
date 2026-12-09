@@ -32,7 +32,7 @@ export default function HomeScreen() {
       >
         <View style={home.header}>
           <View style={home.brand}>
-            <Text style={home.title} accessibilityRole="header">오리의 주방</Text>
+            <Text style={home.title} accessibilityRole="header">오늘의 요리</Text>
             <ChefHatGlyph size={26} />
           </View>
           <View style={home.countPill}>
@@ -114,7 +114,7 @@ const home = StyleSheet.create({
   content: { paddingHorizontal: 20, paddingTop: 14, gap: 16 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  title: { fontFamily: fonts.bold, fontSize: 25, color: colors.ink, letterSpacing: -0.7 },
+  title: { fontFamily: fonts.display, fontSize: 25, color: colors.ink },
   countPill: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -124,7 +124,7 @@ const home = StyleSheet.create({
     borderRadius: radius.pill,
     backgroundColor: colors.honeySoft,
   },
-  countText: { fontFamily: fonts.bold, fontSize: 13, color: colors.primaryDeep },
+  countText: { fontFamily: fonts.display, fontSize: 13, color: colors.primaryDeep },
   sceneCard: {
     borderRadius: 28,
     overflow: 'hidden',
@@ -143,7 +143,7 @@ const home = StyleSheet.create({
     ...cardShadow,
     shadowOpacity: 0.14,
   },
-  bubbleText: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: colors.ink },
+  bubbleText: { fontFamily: fonts.display, fontSize: 13, lineHeight: 19, color: colors.ink },
   bubbleTail: {
     position: 'absolute',
     left: 10,
@@ -177,7 +177,7 @@ const home = StyleSheet.create({
     justifyContent: 'center',
   },
   quickText: { flex: 1, minWidth: 0, gap: 3 },
-  quickTitle: { fontFamily: fonts.bold, fontSize: 14, color: colors.ink },
-  quickSub: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
+  quickTitle: { fontFamily: fonts.display, fontSize: 14, color: colors.ink },
+  quickSub: { fontFamily: fonts.body, fontSize: 12, color: colors.muted },
   pressed: { opacity: 0.8 },
 });

@@ -57,13 +57,12 @@ export const styles = StyleSheet.create({
     paddingBottom: 14,
   },
   topBarLargeTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 25,
-    letterSpacing: -0.6,
     color: colors.ink,
   },
   topBarAccessory: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 14,
     color: colors.primary,
   },
@@ -75,7 +74,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 56,
   },
   topBarTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 18,
     color: colors.ink,
   },
@@ -95,7 +94,7 @@ export const styles = StyleSheet.create({
     gap: 16,
   },
   screenDescription: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 14,
     lineHeight: 21,
     color: colors.muted,
@@ -130,12 +129,11 @@ export const styles = StyleSheet.create({
     gap: 3,
   },
   navLabel: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 11.5,
     color: colors.muted,
   },
   navLabelActive: {
-    fontFamily: fonts.bold,
     color: colors.primaryDeep,
   },
 
@@ -152,7 +150,7 @@ export const styles = StyleSheet.create({
   searchInput: {
     flex: 1,
     minWidth: 0,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 15,
     color: colors.ink,
     padding: 0,
@@ -196,12 +194,12 @@ export const styles = StyleSheet.create({
     borderColor: colors.primary,
   },
   chipText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 14,
     color: colors.ink,
   },
   chipTextActive: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     color: colors.onPrimary,
   },
   recipeList: {
@@ -220,12 +218,12 @@ export const styles = StyleSheet.create({
     marginBottom: 6,
   },
   emptyTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 16,
     color: colors.ink,
   },
   emptyText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 14,
     lineHeight: 21,
     color: colors.muted,
@@ -267,9 +265,8 @@ export const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   cardTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 18,
-    letterSpacing: -0.3,
     color: colors.ink,
   },
   metaRow: {
@@ -285,7 +282,7 @@ export const styles = StyleSheet.create({
     gap: 5,
   },
   metaText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 13,
     color: colors.muted,
   },
@@ -334,19 +331,18 @@ export const styles = StyleSheet.create({
     gap: 12,
   },
   detailTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 26,
     lineHeight: 34,
-    letterSpacing: -0.6,
     color: colors.ink,
   },
   detailMetaText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 14,
     color: colors.ink,
   },
   tagLine: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 13,
     color: colors.muted,
   },
@@ -364,7 +360,7 @@ export const styles = StyleSheet.create({
   },
   sourceLinkText: {
     flex: 1,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 14,
     color: colors.ink,
   },
@@ -384,17 +380,17 @@ export const styles = StyleSheet.create({
     gap: 3,
   },
   sectionTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 18,
     color: colors.ink,
   },
   sectionTitleNote: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 14,
     color: colors.muted,
   },
   sectionHint: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 13,
     color: colors.muted,
   },
@@ -423,7 +419,7 @@ export const styles = StyleSheet.create({
   },
   checkName: {
     flex: 1,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 15,
     color: colors.ink,
   },
@@ -432,7 +428,7 @@ export const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
   checkAmount: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 14,
     color: colors.muted,
   },
@@ -455,14 +451,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   stepNumberText: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 14,
     color: colors.primaryDeep,
   },
   stepText: {
     flex: 1,
     paddingTop: 2,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 15,
     lineHeight: 24,
     color: colors.ink,
@@ -493,18 +489,18 @@ export const styles = StyleSheet.create({
     gap: 5,
   },
   tipTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 14,
     color: colors.ink,
   },
   memoText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 14,
     lineHeight: 22,
     color: colors.ink,
   },
   savedDate: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 12,
     color: colors.muted,
   },
@@ -551,13 +547,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   sheetTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 19,
     color: colors.ink,
   },
   sheetSubtitle: {
     marginTop: 4,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 14,
     color: colors.muted,
   },
@@ -582,12 +578,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.honeySoft,
   },
   mealOptionText: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 15,
     color: colors.ink,
   },
   mealOptionHint: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 12,
     color: colors.primaryDeep,
   },
@@ -597,7 +593,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   sheetCancelText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 15,
     color: colors.muted,
   },
@@ -617,12 +613,12 @@ export const styles = StyleSheet.create({
   },
   snackbarText: {
     flex: 1,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 14,
     color: colors.card,
   },
   snackbarAction: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 14,
     color: colors.honey,
   },
@@ -657,7 +653,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   calMonthLabel: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 18,
     color: colors.ink,
   },
@@ -676,7 +672,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   calWeekText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 12,
     color: colors.muted,
   },
@@ -702,12 +698,12 @@ export const styles = StyleSheet.create({
     borderColor: colors.primary,
   },
   calDayText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 14,
     color: colors.ink,
   },
   calDayTextSelected: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     color: colors.onPrimary,
   },
   calDot: {
@@ -727,7 +723,7 @@ export const styles = StyleSheet.create({
     gap: 12,
   },
   calLogTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 18,
     color: colors.ink,
   },
@@ -742,7 +738,7 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   calMealLabel: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 13,
     color: colors.primaryDeep,
     backgroundColor: colors.honeySoft,
@@ -752,7 +748,7 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   calMealEmpty: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 13,
     color: colors.muted,
   },
@@ -770,12 +766,12 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   calRecipeTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 15,
     color: colors.ink,
   },
   calRecipeMeta: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 13,
     color: colors.muted,
     marginTop: 2,
@@ -826,12 +822,12 @@ export const styles = StyleSheet.create({
     gap: 3,
   },
   mypageName: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 19,
     color: colors.ink,
   },
   mypageSubtitle: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 13,
     color: colors.muted,
   },
@@ -846,12 +842,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   mypageStatValue: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 24,
     color: colors.primary,
   },
   mypageStatLabel: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 12,
     color: colors.muted,
     marginTop: 4,
@@ -873,7 +869,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 0,
   },
   mypageMenuText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 15,
     color: colors.ink,
   },
@@ -963,23 +959,23 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   optionTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 18,
     color: colors.ink,
   },
   optionTitleOnDark: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 18,
     color: colors.onPrimary,
   },
   optionDescription: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 14,
     lineHeight: 20,
     color: colors.muted,
   },
   optionDescriptionOnDark: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 15,
     lineHeight: 22,
     color: colors.onPrimary,
@@ -993,7 +989,7 @@ export const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.28)',
   },
   optionSoonBadgeText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 11,
     color: colors.onPrimary,
   },
@@ -1004,7 +1000,7 @@ export const styles = StyleSheet.create({
     gap: 10,
   },
   helperText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 13,
     color: colors.muted,
   },
@@ -1015,12 +1011,12 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   aiPreviewTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 16,
     color: colors.ink,
   },
   aiPreviewText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 14,
     color: colors.muted,
   },
@@ -1033,13 +1029,13 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   label: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 15,
     color: colors.ink,
   },
   input: {
     ...webInputReset,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     backgroundColor: colors.card,
     borderRadius: radius.md,
     borderWidth: 1,
@@ -1063,12 +1059,12 @@ export const styles = StyleSheet.create({
     minWidth: 0,
   },
   servingsUnit: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 15,
     color: colors.muted,
   },
   fieldError: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 13,
     color: colors.danger,
   },
@@ -1090,7 +1086,7 @@ export const styles = StyleSheet.create({
     minHeight: 44,
   },
   manualStepLabel: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 13,
     color: colors.primaryDeep,
     backgroundColor: colors.honeySoft,
@@ -1142,7 +1138,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.primaryDeep,
   },
   primaryButtonText: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     color: colors.onPrimary,
     fontSize: 17,
   },
@@ -1180,12 +1176,12 @@ export const styles = StyleSheet.create({
     marginBottom: 4,
   },
   photoUploadTitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 16,
     color: colors.ink,
   },
   photoUploadDescription: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     fontSize: 13,
     lineHeight: 19,
     color: colors.muted,
@@ -1210,12 +1206,12 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 252, 248, 0.95)',
   },
   photoUploadAction: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 14,
     color: colors.ink,
   },
   photoUploadRemove: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     fontSize: 13,
     color: colors.danger,
   },
@@ -1248,14 +1244,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   manualGridDeleteText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.body,
     fontSize: 20,
     lineHeight: 22,
     color: colors.muted,
     marginTop: -2,
   },
   manualGridHeaderText: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     flex: 1,
     fontSize: 12,
     color: colors.muted,
@@ -1270,7 +1266,7 @@ export const styles = StyleSheet.create({
     borderTopColor: colors.divider,
   },
   manualGridInput: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.body,
     minWidth: 0,
     flexShrink: 1,
     fontSize: 16,
@@ -1296,7 +1292,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   manualGridAddText: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.display,
     color: colors.primaryDeep,
     fontSize: 13,
   },
