@@ -166,7 +166,12 @@ export default function ManualFormScreen() {
             : '메모처럼 적어도 번호와 태그가 자동 정리되는 개인 레시피 작성 화면입니다.'}
         </Text>
         <View style={styles.formCard}>
-          <Pressable style={styles.photoUploadCard} onPress={pickPhoto}>
+          <Pressable
+            style={[styles.photoUploadCard, manualForm.photo ? styles.photoUploadCardFilled : null]}
+            onPress={pickPhoto}
+            accessibilityRole="button"
+            accessibilityLabel={manualForm.photo ? '사진 변경' : '사진 등록'}
+          >
             {manualForm.photo ? (
               <>
                 <Image source={{ uri: manualForm.photo }} style={styles.photoUploadPreview} />
@@ -186,7 +191,7 @@ export default function ManualFormScreen() {
             ) : (
               <View style={styles.photoUploadPlaceholder}>
                 <View style={styles.photoUploadIcon}>
-                  <Icon name="plus" size={22} strokeWidth={2.4} />
+                  <Icon name="plus" size={22} color={colors.primaryDeep} strokeWidth={2.4} />
                 </View>
                 <Text style={styles.photoUploadTitle}>사진 등록</Text>
                 <Text style={styles.photoUploadDescription}>
@@ -313,7 +318,7 @@ export default function ManualFormScreen() {
                   }));
                 }}
               >
-                <Icon name="plus" size={16} />
+                <Icon name="plus" size={16} color={colors.primaryDeep} strokeWidth={2.4} />
                 <Text style={styles.manualGridAddText}>단계 추가</Text>
               </Pressable>
             </View>
@@ -337,7 +342,11 @@ export default function ManualFormScreen() {
               placeholderTextColor={colors.placeholder}
             />
           </FormField>
-          <Pressable style={styles.primaryButton} onPress={createManualRecipe}>
+          <Pressable
+            style={({ pressed }) => [styles.primaryButton, pressed && styles.primaryButtonPressed]}
+            onPress={createManualRecipe}
+            accessibilityRole="button"
+          >
             <Text style={styles.primaryButtonText}>{isEditing ? '수정 저장' : '레시피 저장'}</Text>
           </Pressable>
         </View>

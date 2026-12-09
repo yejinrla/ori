@@ -1,8 +1,9 @@
-﻿import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { useTabBarBottomPadding } from '../../src/components/CustomTabBar';
+import { Duck } from '../../src/components/Duck';
 import { Icon } from '../../src/components/Icon';
 import { RecipeListCard } from '../../src/components/RecipeListCard';
 import { Screen } from '../../src/components/Screen';
@@ -19,6 +20,12 @@ export default function RecipesScreen() {
   const [category, setCategory] = useState(ALL);
   const [query, setQuery] = useState('');
   const tabBarBottom = useTabBarBottomPadding();
+  const { q } = useLocalSearchParams<{ q?: string }>();
+
+  // 홈 검색창에서 넘어온 검색어
+  useEffect(() => {
+    if (typeof q === 'string') setQuery(q);
+  }, [q]);
 
   // 기본 카테고리 + 레시피에만 있는 카테고리(예: 다이어트)를 뒤에 덧붙인다.
   const categories = useMemo(() => {
@@ -107,6 +114,7 @@ export default function RecipesScreen() {
       >
         {visibleRecipes.length === 0 ? (
           <View style={styles.emptyState}>
+            <Duck size={96} mood={isFiltered ? 'sad' : 'cheer'} style={styles.emptyDuck} />
             <Text style={styles.emptyTitle}>
               {isFiltered ? '조건에 맞는 레시피가 없어요' : '아직 저장한 레시피가 없어요'}
             </Text>
@@ -134,7 +142,7 @@ export default function RecipesScreen() {
         accessibilityRole="button"
         accessibilityLabel="레시피 추가"
       >
-        <Icon name="plus" size={26} strokeWidth={2.4} />
+        <Icon name="plus" size={26} color={colors.onPrimary} strokeWidth={2.4} />
       </Pressable>
     </Screen>
   );
@@ -158,10 +166,15 @@ function FilterChip({
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
     >
-      {icon ? <Icon name={icon} size={15} fill={active ? colors.ink : 'none'} /> : null}
+      {icon ? (
+        <Icon
+          name={icon}
+          size={15}
+          color={active ? colors.onPrimary : colors.ink}
+          fill={active ? colors.onPrimary : 'none'}
+        />
+      ) : null}
       <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
     </Pressable>
   );
 }
-
-

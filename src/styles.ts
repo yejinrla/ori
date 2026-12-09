@@ -1,6 +1,6 @@
 import { Platform, StyleSheet } from 'react-native';
 
-import { colors, fonts, radius, TAB_BAR_CONTENT_HEIGHT } from './theme';
+import { cardShadow, colors, fonts, radius, TAB_BAR_CONTENT_HEIGHT } from './theme';
 
 export const webInputReset =
   Platform.OS === 'web'
@@ -14,11 +14,20 @@ export const webInputReset =
     : {};
 
 const softShadow = {
-  shadowColor: '#000000',
-  shadowOpacity: 0.12,
-  shadowRadius: 8,
-  shadowOffset: { width: 0, height: 2 },
+  shadowColor: colors.shadow,
+  shadowOpacity: 0.14,
+  shadowRadius: 10,
+  shadowOffset: { width: 0, height: 3 },
   elevation: 3,
+} as const;
+
+/** 크림 바탕 위에 올리는 카드 공통 모양 */
+const cardBase = {
+  backgroundColor: colors.card,
+  borderRadius: radius.lg,
+  borderWidth: 1,
+  borderColor: colors.line,
+  ...cardShadow,
 } as const;
 
 export const styles = StyleSheet.create({
@@ -44,19 +53,19 @@ export const styles = StyleSheet.create({
     alignItems: 'baseline',
     gap: 8,
     paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingTop: 18,
     paddingBottom: 14,
   },
   topBarLargeTitle: {
     fontFamily: fonts.bold,
-    fontSize: 26,
-    letterSpacing: -0.5,
+    fontSize: 25,
+    letterSpacing: -0.6,
     color: colors.ink,
   },
   topBarAccessory: {
-    fontFamily: fonts.medium,
-    fontSize: 15,
-    color: colors.muted,
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    color: colors.primary,
   },
   // 쌓이는 화면: 뒤로가기 + 가운데 제목
   topBar: {
@@ -67,7 +76,7 @@ export const styles = StyleSheet.create({
   },
   topBarTitle: {
     fontFamily: fonts.bold,
-    fontSize: 17,
+    fontSize: 18,
     color: colors.ink,
   },
   topBarBack: {
@@ -84,12 +93,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 48,
     gap: 16,
-  },
-  screenTitle: {
-    fontFamily: fonts.bold,
-    fontSize: 22,
-    color: colors.ink,
-    marginBottom: 8,
   },
   screenDescription: {
     fontFamily: fonts.regular,
@@ -113,52 +116,38 @@ export const styles = StyleSheet.create({
   bottomNav: {
     width: '100%',
     maxWidth: Platform.OS === 'web' ? 430 : '100%',
-    backgroundColor: colors.bg,
+    backgroundColor: colors.card,
     borderTopWidth: 1,
     borderTopColor: colors.line,
     paddingHorizontal: 12,
-    paddingTop: 8,
+    paddingTop: 9,
     flexDirection: 'row',
   },
   navItem: {
     flex: 1,
-    height: TAB_BAR_CONTENT_HEIGHT - 8,
+    height: TAB_BAR_CONTENT_HEIGHT - 9,
     alignItems: 'center',
-    gap: 4,
-  },
-  navIconPill: {
-    width: 56,
-    height: 30,
-    borderRadius: radius.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  navIconPillActive: {
-    backgroundColor: colors.butter,
+    gap: 3,
   },
   navLabel: {
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 11.5,
     color: colors.muted,
   },
   navLabelActive: {
     fontFamily: fonts.bold,
-    color: colors.ink,
+    color: colors.primaryDeep,
   },
 
-  // ── 레시피 목록 ─────────────────────────────────────
-  listControls: {
-    gap: 14,
-  },
+  // ── 검색창 (홈·레시피북 공통) ────────────────────────
   searchField: {
-    marginHorizontal: 20,
-    height: 48,
+    height: 50,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    paddingHorizontal: 16,
+    paddingHorizontal: 18,
     backgroundColor: colors.surface,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
   },
   searchInput: {
     flex: 1,
@@ -177,8 +166,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+
+  // ── 레시피 목록 ─────────────────────────────────────
+  listControls: {
+    gap: 14,
+    paddingHorizontal: 20,
+  },
   chipScroll: {
     flexGrow: 0,
+    marginHorizontal: -20,
   },
   chipRow: {
     paddingHorizontal: 20,
@@ -186,18 +182,18 @@ export const styles = StyleSheet.create({
   },
   chip: {
     height: 36,
-    paddingHorizontal: 14,
+    paddingHorizontal: 15,
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.chipBorder,
-    backgroundColor: colors.bg,
+    backgroundColor: colors.card,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 5,
   },
   chipActive: {
-    backgroundColor: colors.butter,
-    borderColor: colors.butter,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   chipText: {
     fontFamily: fonts.medium,
@@ -206,18 +202,22 @@ export const styles = StyleSheet.create({
   },
   chipTextActive: {
     fontFamily: fonts.bold,
+    color: colors.onPrimary,
   },
   recipeList: {
     paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingTop: 18,
     paddingBottom: 170,
-    gap: 24,
+    gap: 18,
   },
   emptyState: {
-    paddingTop: 56,
+    paddingTop: 36,
     paddingHorizontal: 20,
     alignItems: 'center',
     gap: 6,
+  },
+  emptyDuck: {
+    marginBottom: 6,
   },
   emptyTitle: {
     fontFamily: fonts.bold,
@@ -237,31 +237,34 @@ export const styles = StyleSheet.create({
     width: 58,
     height: 58,
     borderRadius: 29,
-    backgroundColor: colors.butter,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: colors.ink,
-    shadowOpacity: 0.18,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 8 },
+    shadowColor: colors.shadow,
+    shadowOpacity: 0.3,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
     elevation: 6,
   },
 
   // 목록 카드
   card: {
-    position: 'relative',
+    ...cardBase,
+    borderRadius: radius.xl,
+    padding: 10,
   },
   cardPressable: {
     gap: 12,
   },
   cardPhoto: {
     width: '100%',
-    height: 196,
-    borderRadius: radius.lg,
+    height: 180,
+    borderRadius: 18,
   },
   cardBody: {
-    gap: 6,
-    paddingHorizontal: 2,
+    gap: 7,
+    paddingHorizontal: 8,
+    paddingBottom: 8,
   },
   cardTitle: {
     fontFamily: fonts.bold,
@@ -271,13 +274,15 @@ export const styles = StyleSheet.create({
   },
   metaRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 12,
+    columnGap: 14,
+    rowGap: 6,
   },
   metaItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 5,
   },
   metaText: {
     fontFamily: fonts.regular,
@@ -286,82 +291,44 @@ export const styles = StyleSheet.create({
   },
   cardHeart: {
     position: 'absolute',
-    top: 12,
-    right: 12,
+    top: 20,
+    right: 20,
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: colors.bg,
+    backgroundColor: colors.card,
     alignItems: 'center',
     justifyContent: 'center',
+    ...softShadow,
   },
 
   // ── 레시피 상세 ─────────────────────────────────────
-  detailScroll: {
-    paddingBottom: 56,
-  },
-  detailHero: {
-    width: '100%',
-    height: 300,
-  },
   detailHeader: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    height: 56,
+    paddingHorizontal: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: 'transparent',
-  },
-  // 사진을 지나 스크롤되면 버튼 뒤로 본문이 비치지 않게 흰 바를 깐다.
-  detailHeaderSolid: {
-    backgroundColor: colors.bg,
-    borderBottomColor: colors.line,
-  },
-  flatButton: {
-    shadowOpacity: 0,
-    elevation: 0,
+    gap: 4,
   },
   detailActionsSpacer: {
     flex: 1,
   },
-  roundButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: colors.bg,
+  iconButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
-    ...softShadow,
   },
-  cookedButton: {
-    height: 40,
-    paddingLeft: 10,
-    paddingRight: 14,
-    borderRadius: radius.pill,
-    backgroundColor: colors.butter,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    ...softShadow,
-  },
-  cookedButtonText: {
-    fontFamily: fonts.bold,
-    fontSize: 14,
-    color: colors.ink,
-  },
-  detailSheet: {
-    marginTop: -24,
-    backgroundColor: colors.bg,
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
+  detailScroll: {
     paddingHorizontal: 20,
-    paddingTop: 24,
-    gap: 28,
+    paddingTop: 4,
+    gap: 26,
+  },
+  detailHero: {
+    width: '100%',
+    height: 230,
+    borderRadius: radius.xl,
   },
   detailIntro: {
     gap: 12,
@@ -370,26 +337,12 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     fontSize: 26,
     lineHeight: 34,
-    letterSpacing: -0.5,
+    letterSpacing: -0.6,
     color: colors.ink,
   },
-  badgeRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-  },
-  badge: {
-    height: 30,
-    paddingHorizontal: 12,
-    borderRadius: radius.pill,
-    backgroundColor: colors.surface,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  badgeText: {
+  detailMetaText: {
     fontFamily: fonts.medium,
-    fontSize: 13,
+    fontSize: 14,
     color: colors.ink,
   },
   tagLine: {
@@ -404,6 +357,7 @@ export const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.line,
+    backgroundColor: colors.card,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
@@ -415,17 +369,29 @@ export const styles = StyleSheet.create({
     color: colors.ink,
   },
   section: {
-    gap: 8,
+    gap: 4,
   },
   sectionHeaderRow: {
     flexDirection: 'row',
-    alignItems: 'baseline',
+    alignItems: 'flex-end',
     justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: colors.line,
+  },
+  sectionHeaderText: {
+    flex: 1,
+    paddingBottom: 10,
+    gap: 3,
   },
   sectionTitle: {
     fontFamily: fonts.bold,
     fontSize: 18,
     color: colors.ink,
+  },
+  sectionTitleNote: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    color: colors.muted,
   },
   sectionHint: {
     fontFamily: fonts.regular,
@@ -433,7 +399,7 @@ export const styles = StyleSheet.create({
     color: colors.muted,
   },
   checkRow: {
-    minHeight: 48,
+    minHeight: 50,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
@@ -444,15 +410,16 @@ export const styles = StyleSheet.create({
   checkBox: {
     width: 22,
     height: 22,
-    borderRadius: 7,
+    borderRadius: 6,
     borderWidth: 1.5,
     borderColor: colors.checkboxBorder,
+    backgroundColor: colors.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
   checkBoxOn: {
-    backgroundColor: colors.butter,
-    borderColor: colors.butter,
+    backgroundColor: colors.green,
+    borderColor: colors.green,
   },
   checkName: {
     flex: 1,
@@ -471,6 +438,7 @@ export const styles = StyleSheet.create({
   },
   stepList: {
     gap: 16,
+    paddingTop: 12,
   },
   stepRow: {
     flexDirection: 'row',
@@ -480,14 +448,16 @@ export const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: colors.butter,
+    backgroundColor: colors.honeySoft,
+    borderWidth: 1,
+    borderColor: colors.honey,
     alignItems: 'center',
     justifyContent: 'center',
   },
   stepNumberText: {
     fontFamily: fonts.bold,
     fontSize: 14,
-    color: colors.ink,
+    color: colors.primaryDeep,
   },
   stepText: {
     flex: 1,
@@ -497,21 +467,58 @@ export const styles = StyleSheet.create({
     lineHeight: 24,
     color: colors.ink,
   },
-  memoCard: {
-    padding: 16,
-    borderRadius: radius.md,
-    backgroundColor: colors.butterSoft,
+  // 메모: 오리가 빼꼼 내다보는 팁 카드
+  tipCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 6,
+    paddingLeft: 6,
+    paddingRight: 18,
+    paddingTop: 14,
+    borderRadius: radius.lg,
+    backgroundColor: colors.honeySoft,
+    borderWidth: 1,
+    borderColor: '#F3DDB3',
+    overflow: 'hidden',
+  },
+  tipBody: {
+    flex: 1,
+    alignSelf: 'center',
+    gap: 6,
+    paddingBottom: 14,
+  },
+  tipTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  tipTitle: {
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    color: colors.ink,
   },
   memoText: {
     fontFamily: fonts.regular,
-    fontSize: 15,
-    lineHeight: 24,
+    fontSize: 14,
+    lineHeight: 22,
     color: colors.ink,
   },
   savedDate: {
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.muted,
+  },
+  // 하단 고정 버튼 (해먹었어요)
+  detailFooter: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    backgroundColor: colors.bg,
+    borderTopWidth: 1,
+    borderTopColor: colors.divider,
   },
 
   // 해먹었어요: 끼니 선택 시트
@@ -524,7 +531,7 @@ export const styles = StyleSheet.create({
   sheet: {
     width: '100%',
     maxWidth: Platform.OS === 'web' ? 430 : '100%',
-    backgroundColor: colors.bg,
+    backgroundColor: colors.card,
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,
     paddingHorizontal: 20,
@@ -538,9 +545,14 @@ export const styles = StyleSheet.create({
     borderRadius: 2,
     backgroundColor: colors.line,
   },
+  sheetHeading: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+  },
   sheetTitle: {
     fontFamily: fonts.bold,
-    fontSize: 18,
+    fontSize: 19,
     color: colors.ink,
   },
   sheetSubtitle: {
@@ -555,18 +567,19 @@ export const styles = StyleSheet.create({
   },
   mealOption: {
     flex: 1,
-    height: 64,
+    height: 66,
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.chipBorder,
+    backgroundColor: colors.card,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 2,
   },
   mealOptionSuggested: {
     borderWidth: 2,
-    borderColor: colors.butter,
-    backgroundColor: colors.butterSoft,
+    borderColor: colors.primary,
+    backgroundColor: colors.honeySoft,
   },
   mealOptionText: {
     fontFamily: fonts.bold,
@@ -574,9 +587,9 @@ export const styles = StyleSheet.create({
     color: colors.ink,
   },
   mealOptionHint: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 12,
-    color: colors.muted,
+    color: colors.primaryDeep,
   },
   sheetCancel: {
     height: 48,
@@ -606,12 +619,12 @@ export const styles = StyleSheet.create({
     flex: 1,
     fontFamily: fonts.medium,
     fontSize: 14,
-    color: colors.bg,
+    color: colors.card,
   },
   snackbarAction: {
     fontFamily: fonts.bold,
     fontSize: 14,
-    color: colors.butter,
+    color: colors.honey,
   },
 
   // ── 캘린더 ─────────────────────────────────────────
@@ -619,16 +632,27 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 4,
     paddingBottom: 150,
+    gap: 20,
+  },
+  calendarCard: {
+    ...cardBase,
+    borderRadius: radius.xl,
+    paddingHorizontal: 10,
+    paddingTop: 12,
+    paddingBottom: 8,
   },
   calMonthBar: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 14,
+    paddingHorizontal: 4,
+    marginBottom: 10,
   },
   calMonthNav: {
     width: 40,
     height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -639,7 +663,7 @@ export const styles = StyleSheet.create({
   },
   calWeekRow: {
     flexDirection: 'row',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   calGrid: {
     flexDirection: 'row',
@@ -669,8 +693,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  calDayToday: {
+    borderWidth: 1.5,
+    borderColor: colors.honey,
+  },
   calDaySelected: {
-    backgroundColor: colors.butter,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   calDayText: {
     fontFamily: fonts.regular,
@@ -679,65 +708,70 @@ export const styles = StyleSheet.create({
   },
   calDayTextSelected: {
     fontFamily: fonts.bold,
-    color: colors.ink,
+    color: colors.onPrimary,
   },
   calDot: {
     width: 5,
     height: 5,
     borderRadius: 3,
-    marginTop: 3,
+    marginTop: 2,
     backgroundColor: 'transparent',
   },
   calDotActive: {
-    backgroundColor: colors.star,
+    backgroundColor: colors.honey,
   },
   calDotOnSelected: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.honeySoft,
   },
   calLogSection: {
-    marginTop: 18,
-    gap: 10,
+    gap: 12,
   },
   calLogTitle: {
     fontFamily: fonts.bold,
-    fontSize: 16,
+    fontSize: 18,
     color: colors.ink,
-    marginBottom: 2,
   },
   calMealBlock: {
+    ...cardBase,
+    padding: 14,
+    gap: 10,
+  },
+  calMealHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 8,
-    marginTop: 6,
   },
   calMealLabel: {
     fontFamily: fonts.bold,
-    fontSize: 14,
-    color: colors.muted,
+    fontSize: 13,
+    color: colors.primaryDeep,
+    backgroundColor: colors.honeySoft,
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    overflow: 'hidden',
   },
   calMealEmpty: {
     fontFamily: fonts.regular,
     fontSize: 13,
     color: colors.muted,
-    paddingVertical: 2,
   },
   calRecipeRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: colors.surface,
-    borderRadius: 16,
-    padding: 12,
   },
   calRecipeThumb: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
+    width: 48,
+    height: 48,
+    borderRadius: 14,
   },
   calRecipeText: {
     flex: 1,
   },
   calRecipeTitle: {
     fontFamily: fonts.bold,
-    fontSize: 16,
+    fontSize: 15,
     color: colors.ink,
   },
   calRecipeMeta: {
@@ -746,10 +780,21 @@ export const styles = StyleSheet.create({
     color: colors.muted,
     marginTop: 2,
   },
-  calRecipeChevron: {
-    fontFamily: fonts.regular,
-    fontSize: 22,
-    color: colors.muted,
+  calEmptyDay: {
+    ...cardBase,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 6,
+    paddingLeft: 8,
+    paddingRight: 18,
+    paddingTop: 12,
+    overflow: 'hidden',
+  },
+  calEmptyDayText: {
+    flex: 1,
+    alignSelf: 'center',
+    paddingBottom: 12,
+    gap: 3,
   },
 
   // ── 마이페이지 ─────────────────────────────────────
@@ -757,53 +802,53 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 4,
     paddingBottom: 150,
-    gap: 16,
+    gap: 14,
   },
   mypageProfile: {
+    ...cardBase,
+    borderRadius: radius.xl,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
     padding: 18,
   },
   mypageAvatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: colors.butter,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: colors.honeySoft,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
+    overflow: 'hidden',
   },
-  mypageAvatarText: {
-    fontSize: 28,
+  mypageProfileText: {
+    flex: 1,
+    gap: 3,
   },
   mypageName: {
     fontFamily: fonts.bold,
-    fontSize: 18,
+    fontSize: 19,
     color: colors.ink,
   },
-  mypageEmail: {
+  mypageSubtitle: {
     fontFamily: fonts.regular,
     fontSize: 13,
     color: colors.muted,
-    marginTop: 2,
   },
   mypageStatsRow: {
     flexDirection: 'row',
     gap: 12,
   },
   mypageStat: {
+    ...cardBase,
     flex: 1,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
     paddingVertical: 18,
     alignItems: 'center',
   },
   mypageStatValue: {
     fontFamily: fonts.bold,
-    fontSize: 22,
-    color: colors.ink,
+    fontSize: 24,
+    color: colors.primary,
   },
   mypageStatLabel: {
     fontFamily: fonts.regular,
@@ -812,10 +857,7 @@ export const styles = StyleSheet.create({
     marginTop: 4,
   },
   mypageMenu: {
-    backgroundColor: colors.bg,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...cardBase,
     overflow: 'hidden',
   },
   mypageMenuItem: {
@@ -823,24 +865,22 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 18,
-    paddingVertical: 16,
+    paddingVertical: 17,
     borderBottomWidth: 1,
     borderBottomColor: colors.divider,
   },
+  mypageMenuItemLast: {
+    borderBottomWidth: 0,
+  },
   mypageMenuText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 15,
     color: colors.ink,
-  },
-  mypageMenuChevron: {
-    fontFamily: fonts.regular,
-    fontSize: 20,
-    color: colors.muted,
   },
 
   // ── 레시피 추가 (링크 가져오기는 당분간 숨김) ────────
   primaryOption: {
-    backgroundColor: colors.ink,
+    backgroundColor: colors.primary,
     borderRadius: radius.xl,
     padding: 20,
     flexDirection: 'row',
@@ -851,14 +891,12 @@ export const styles = StyleSheet.create({
     opacity: 0.94,
   },
   secondaryOption: {
-    backgroundColor: colors.surface,
+    ...cardBase,
     borderRadius: radius.xl,
     padding: 20,
     flexDirection: 'row',
     gap: 14,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: colors.line,
   },
   optionIconFrame: {
     width: 40,
@@ -932,7 +970,7 @@ export const styles = StyleSheet.create({
   optionTitleOnDark: {
     fontFamily: fonts.bold,
     fontSize: 18,
-    color: colors.bg,
+    color: colors.onPrimary,
   },
   optionDescription: {
     fontFamily: fonts.regular,
@@ -944,23 +982,23 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 15,
     lineHeight: 22,
-    color: colors.bg,
+    color: colors.onPrimary,
   },
   optionSoonBadge: {
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(255,255,255,0.14)',
+    backgroundColor: 'rgba(255,255,255,0.18)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.18)',
+    borderColor: 'rgba(255,255,255,0.28)',
   },
   optionSoonBadgeText: {
     fontFamily: fonts.medium,
     fontSize: 11,
-    color: colors.bg,
+    color: colors.onPrimary,
   },
   panel: {
-    backgroundColor: colors.surface,
+    ...cardBase,
     borderRadius: radius.xl,
     padding: 18,
     gap: 10,
@@ -971,7 +1009,7 @@ export const styles = StyleSheet.create({
     color: colors.muted,
   },
   aiPreview: {
-    backgroundColor: colors.butterSoft,
+    backgroundColor: colors.honeySoft,
     borderRadius: radius.xl,
     padding: 18,
     gap: 8,
@@ -989,7 +1027,7 @@ export const styles = StyleSheet.create({
 
   // ── 작성 폼 ─────────────────────────────────────────
   formCard: {
-    gap: 18,
+    gap: 20,
   },
   fieldBlock: {
     gap: 8,
@@ -1000,15 +1038,16 @@ export const styles = StyleSheet.create({
     color: colors.ink,
   },
   input: {
+    ...webInputReset,
     fontFamily: fonts.regular,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.card,
     borderRadius: radius.md,
-    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingHorizontal: 15,
     paddingVertical: 14,
     fontSize: 15,
     color: colors.ink,
-    borderWidth: 0,
-    ...webInputReset,
   },
   textArea: {
     minHeight: 96,
@@ -1037,9 +1076,12 @@ export const styles = StyleSheet.create({
     gap: 10,
   },
   manualStepCard: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.card,
     borderRadius: radius.md,
-    padding: 14,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
   },
   manualStepHeader: {
     flexDirection: 'row',
@@ -1050,11 +1092,12 @@ export const styles = StyleSheet.create({
   manualStepLabel: {
     fontFamily: fonts.bold,
     fontSize: 13,
-    color: colors.ink,
-    backgroundColor: colors.butter,
+    color: colors.primaryDeep,
+    backgroundColor: colors.honeySoft,
     borderRadius: radius.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
+    overflow: 'hidden',
   },
   manualStepDelete: {
     minWidth: 44,
@@ -1067,6 +1110,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     paddingVertical: 10,
     lineHeight: 23,
+    borderWidth: 0,
   },
   manualStepAddButton: {
     flexDirection: 'row',
@@ -1075,27 +1119,46 @@ export const styles = StyleSheet.create({
     gap: 6,
     minHeight: 46,
     borderRadius: radius.md,
-    borderWidth: 1,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
     borderColor: colors.chipBorder,
   },
   primaryButton: {
-    backgroundColor: colors.butter,
-    borderRadius: radius.md,
-    paddingVertical: 16,
+    minHeight: 54,
+    flexDirection: 'row',
+    gap: 8,
+    backgroundColor: colors.primary,
+    borderRadius: radius.lg,
+    paddingVertical: 15,
     alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: colors.shadow,
+    shadowOpacity: 0.22,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 4,
+  },
+  primaryButtonPressed: {
+    backgroundColor: colors.primaryDeep,
   },
   primaryButtonText: {
     fontFamily: fonts.bold,
-    color: colors.ink,
-    fontSize: 16,
+    color: colors.onPrimary,
+    fontSize: 17,
   },
   photoUploadCard: {
     width: '100%',
     aspectRatio: 1.36,
-    borderRadius: radius.lg,
-    backgroundColor: colors.surface,
+    borderRadius: radius.xl,
+    backgroundColor: colors.card,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: colors.chipBorder,
     overflow: 'hidden',
     position: 'relative',
+  },
+  photoUploadCardFilled: {
+    borderWidth: 0,
   },
   photoUploadPlaceholder: {
     flex: 1,
@@ -1106,10 +1169,12 @@ export const styles = StyleSheet.create({
     gap: 6,
   },
   photoUploadIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: colors.butter,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: colors.honeySoft,
+    borderWidth: 1,
+    borderColor: colors.honey,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 4,
@@ -1142,7 +1207,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: radius.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.94)',
+    backgroundColor: 'rgba(255, 252, 248, 0.95)',
   },
   photoUploadAction: {
     fontFamily: fonts.bold,
@@ -1155,12 +1220,14 @@ export const styles = StyleSheet.create({
     color: colors.danger,
   },
   manualGridBox: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.card,
     borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.line,
     width: '100%',
     paddingHorizontal: 14,
     paddingTop: 12,
-    paddingBottom: 10,
+    paddingBottom: 12,
     gap: 6,
   },
   manualGridHeader: {
@@ -1176,7 +1243,7 @@ export const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: colors.line,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1200,7 +1267,7 @@ export const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 10,
     borderTopWidth: 1,
-    borderTopColor: colors.line,
+    borderTopColor: colors.divider,
   },
   manualGridInput: {
     fontFamily: fonts.regular,
@@ -1223,16 +1290,14 @@ export const styles = StyleSheet.create({
   manualGridAddButton: {
     marginTop: 8,
     alignSelf: 'flex-start',
-    backgroundColor: colors.bg,
+    backgroundColor: colors.honeySoft,
     borderRadius: radius.pill,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 8,
-    borderWidth: 1,
-    borderColor: colors.chipBorder,
   },
   manualGridAddText: {
     fontFamily: fonts.bold,
-    color: colors.ink,
+    color: colors.primaryDeep,
     fontSize: 13,
   },
 });

@@ -73,7 +73,11 @@ export default function LinkImporterScreen() {
             onChangeText={setLinkInput}
             autoCapitalize="none"
           />
-          <Pressable style={styles.primaryButton} onPress={createRecipeFromLink}>
+          <Pressable
+            style={({ pressed }) => [styles.primaryButton, pressed && styles.primaryButtonPressed]}
+            onPress={createRecipeFromLink}
+            accessibilityRole="button"
+          >
             <Text style={styles.primaryButtonText}>AI로 레시피 정리</Text>
           </Pressable>
         </View>

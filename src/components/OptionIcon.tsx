@@ -11,8 +11,8 @@ export function OptionIcon({
   tone: 'dark' | 'light';
 }) {
   const isDark = tone === 'dark';
-  const stroke = isDark ? colors.bg : colors.ink;
-  const background = isDark ? 'rgba(255,255,255,0.06)' : colors.butter;
+  const stroke = isDark ? colors.onPrimary : colors.primaryDeep;
+  const background = isDark ? 'rgba(255,255,255,0.12)' : colors.honeySoft;
 
   return (
     <View style={[styles.optionIconFrame, { backgroundColor: background, borderColor: stroke }]}>
