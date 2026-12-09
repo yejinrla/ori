@@ -84,7 +84,7 @@ export function LetterArt({ size = 40 }: { size?: number }) {
   );
 }
 
-/** 제목 옆에 붙는 작은 요리사 모자 */
+/** 홈 제목의 첫 글자 '오'가 쓰는 작은 요리사 모자 */
 export function ChefHatGlyph({ size = 26 }: { size?: number }) {
   const stroke = { stroke: art.outline, strokeWidth: 26, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   return (
