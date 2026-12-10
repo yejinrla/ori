@@ -123,7 +123,7 @@ const home = StyleSheet.create({
   header: { alignItems: 'center', paddingTop: 26 },
   brand: { position: 'relative' },
   title: { fontFamily: fonts.display, fontSize: 28, lineHeight: 36, color: colors.ink },
-  hat: { position: 'absolute', left: -9, top: -27, transform: [{ rotate: '-12deg' }] },
+  hat: { position: 'absolute', left: -21, top: -27, transform: [{ rotate: '-12deg' }] },
   date: { marginTop: 2, fontFamily: fonts.body, fontSize: 13, color: colors.muted },
   sceneCard: {
     borderRadius: 28,
